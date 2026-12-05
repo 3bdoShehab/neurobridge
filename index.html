@@ -105,6 +105,38 @@ footer{max-width:1240px;margin:0 auto;padding:10px 18px 30px;color:var(--mute);f
 nav a{border-radius:999px!important}
 #menuBtn,nav #lang{border-radius:999px!important}
 @media(max-width:760px){nav.open a{border-radius:22px!important}nav.open{border-radius:0 0 22px 22px}}
+
+/* ---- home v10 ---- */
+.hero{text-align:center;border-radius:26px;padding:42px 22px 34px;background:linear-gradient(160deg,rgba(14,165,233,.14),rgba(124,58,237,.16));border:1px solid #2a3f68;box-shadow:0 20px 60px -30px #0ea5e9}
+.hero h1{background:linear-gradient(90deg,#7dd3fc,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:clamp(26px,5vw,44px);line-height:1.2;margin:0 0 14px}
+.hero p{max-width:760px;margin:0 auto 18px}
+.hero .controls{justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 6px}
+.chips span{background:#0e1a30;border:1px solid #2a3f68;border-radius:999px;padding:8px 16px;font-size:14px}
+.h2x{text-align:center;font-size:clamp(20px,3.4vw,28px);margin:34px 0 16px}
+.explore{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.tile{display:block;text-decoration:none;color:inherit;background:linear-gradient(180deg,#101c33,#0b1426);border:1px solid #243a62;border-radius:20px;padding:18px;transition:transform .18s,border-color .18s,box-shadow .18s;cursor:pointer}
+.tile:hover{transform:translateY(-4px);border-color:#38bdf8;box-shadow:0 14px 34px -18px #38bdf8}
+.tile .ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;background:linear-gradient(135deg,#0ea5e9,#7c3aed);margin-bottom:12px}
+.tile b{display:block;font-size:17px;margin-bottom:6px}
+.tile p{margin:0;font-size:14px;opacity:.8;line-height:1.55}
+.tile em{display:block;margin-top:12px;font-style:normal;color:#7dd3fc;font-size:14px}
+.faq details{background:#0e1a30;border:1px solid #243a62;border-radius:16px;margin:10px 0;padding:0 16px;transition:border-color .2s}
+.faq details[open]{border-color:#38bdf8}
+.faq summary{cursor:pointer;list-style:none;padding:15px 0;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;color:#7dd3fc;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0 0 15px;opacity:.85;line-height:1.7}
+.card,.notice{border-radius:18px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:20px 0 4px}
+.stat{text-align:center;background:linear-gradient(180deg,#101c33,#0b1426);border:1px solid #243a62;border-radius:18px;padding:16px 8px}
+.stat b{display:block;font-size:clamp(24px,4vw,34px);background:linear-gradient(90deg,#7dd3fc,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:13px;opacity:.8}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -132,6 +164,10 @@ nav a{border-radius:999px!important}
     <p data-i="h_lead"></p>
     <div class="controls"><button class="primary" onclick="location.hash='#/demo'" data-i="cta_demo"></button><button onclick="location.hash='#/data'" data-i="cta_data"></button></div>
   </div>
+  <div class="chips" id="hChips"></div>
+  <div class="stats" id="hStats"></div>
+  <h2 class="h2x" id="hExploreT"></h2>
+  <div class="explore" id="hExplore"></div>
   <div class="flow" id="flow"></div>
   <div class="notice warn" data-i="h_not" data-html></div>
   <h2 class="sec" data-i="h_status"></h2>
@@ -142,7 +178,8 @@ nav a{border-radius:999px!important}
     <div class="card"><span class="badge b-user">YOUR DATA</span><p data-i="lg_user"></p></div>
     <div class="card"><span class="badge b-live">LIVE DEVICE</span><p data-i="lg_live"></p></div>
     <div class="card"><span class="badge b-plan">PLANNED</span><p data-i="lg_plan"></p></div>
-  </div>
+  </div>  <h2 class="h2x" id="hFaqT"></h2>
+  <div class="faq" id="hFaq"></div>
 </div>
 
 <!-- ================================================================ DEMO -->
@@ -1006,8 +1043,53 @@ function renderCal(){
 }
 function renderMsg(){fillMsgControls();renderCal();$("notList").innerHTML=L().notl.map(x=>`<li>${x}</li>`).join("");$("mOut").innerHTML="";$("mStats").innerHTML="";}
 $("mSend").onclick=sendMsg;["mPerson","mModel","mWhat","mRep"].forEach(i=>$(i).onchange=()=>{$("mOut").innerHTML="";$("mStats").innerHTML="";});
+
+
+function animHome(){
+  const ar=lang==="ar",g=id=>document.getElementById(id);
+  const st=[[17,"",ar?"تجربة":"experiments"],[160," Hz",ar?"معدل أخذ العينات":"sampling rate"],[3,"",ar?"قنوات EEG (C3, Cz, C4)":"EEG channels (C3, Cz, C4)"],[10,"",ar?"أشخاص في تجربة النوم":"people in the sleep study"]];
+  g("hStats").innerHTML=st.map((x,i)=>`<div class="stat rv"><b data-n="${x[0]}" data-s="${x[1]}">0${x[1]}</b><span>${x[2]}</span></div>`).join("");
+  const els=document.querySelectorAll("#p-home .tile,#p-home .faq details,#p-home .stat,#p-home .card");
+  els.forEach((e,i)=>{e.classList.add("rv");e.style.transitionDelay=(Math.min(i%8,7)*60)+"ms";});
+  const count=b=>{const n=+b.dataset.n,sfx=b.dataset.s;const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/900);b.textContent=Math.round(n*p)+sfx;if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);setTimeout(()=>{b.textContent=n+sfx;},1300);};
+  if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));document.querySelectorAll("#hStats b").forEach(b=>b.textContent=b.dataset.n+b.dataset.s);return;}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");const b=e.target.querySelector("b[data-n]");if(b)count(b);io.unobserve(e.target);}}),{threshold:.15});setTimeout(()=>{els.forEach(e=>{e.classList.add("in");});document.querySelectorAll("#hStats b[data-n]").forEach(b=>{if(b.textContent.replace(/\D/g,"")!==String(b.dataset.n).replace(/\D/g,""))b.textContent=b.dataset.n+b.dataset.s;});},2500);
+  els.forEach(e=>io.observe(e));
+}
+function renderHome2(){
+  const ar=lang==="ar",$$=id=>document.getElementById(id);
+  const chips=ar?["تسجيلات EEG حقيقية","بيشتغل في متصفحك","بياناتك مبتخرجش من جهازك"]:["Real EEG recordings","Runs in your browser","Your data stays on your device"];
+  $$("hChips").innerHTML=chips.map(c=>`<span>${c}</span>`).join("");
+  $$("hExploreT").textContent=ar?"ابدأ من هنا":"Start exploring";
+  const tiles=[
+   ["demo","01",ar?"العرض المباشر":"Live demo",ar?"شوف خط المعالجة شغال على تسجيل حقيقي خطوة بخطوة.":"Watch the pipeline run on a real recording, step by step."],
+   ["data","02",ar?"بياناتك":"Your data",ar?"حمّل ملف EEG بتاعك ودرّب النموذج وشوف النتيجة.":"Load your own EEG file, train the model and see the result."],
+   ["msg","03",ar?"رسالة بالمخ (عرض)":"Brain message (demo)",ar?"إزاي اختيارين (يسار/يمين) ممكن يشكّلوا رسالة قصيرة.":"How two choices (left / right) can spell a short message."],
+   ["more","04",ar?"أدلة أكتر":"More evidence",ar?"نتائج إضافية بتوضح قد إيه النتايج ثابتة.":"Extra results showing how solid the findings are."],
+   ["db","05",ar?"التسجيلات":"Recordings",ar?"قاعدة التسجيلات والنتايج المحفوظة.":"The recordings database and saved results."],
+   ["exp","06",ar?"التجارب":"Experiments",ar?"التجارب والنتايج بما فيها الضعيفة، بصراحة.":"The experiments and results, including the weak ones, honestly."],
+   ["how","07",ar?"إزاي بيشتغل":"How it works",ar?"من الإشارة الخام للتصنيف، بشرح بسيط.":"From raw signal to classification, explained simply."],
+   ["limits","08",ar?"الحدود والخطة":"Limits & roadmap",ar?"اللي مش بيعمله المشروع وخطوته الجاية.":"What the project does not do, and what comes next."]
+  ];
+  $$("hExplore").innerHTML=tiles.map(t=>`<a class="tile" href="#/${t[0]}"><div class="ic">${t[1]}</div><b>${t[2]}</b><p>${t[3]}</p><em>${ar?"افتح \u2190":"Open \u2192"}</em></a>`).join("");
+  $$("hFaqT").textContent=ar?"أسئلة شائعة":"Frequently asked questions";
+  const q=ar?[
+   ["هل المشروع بيقرا الأفكار؟","لا. بيصنّف حاجة واحدة بس: تخيل حركة القبضة اليسرى مقابل اليمنى، من بيانات EEG عامة."],
+   ["البيانات جاية منين؟","من قاعدة PhysioNet EEG Motor Movement/Imagery العامة. كل رقم بيظهر ليها جاي من التسجيل نفسه."],
+   ["هل بياناتي بتتبعت لسيرفر؟","لا. أي ملف بتحمّله بيتعالج في متصفحك وبيفضل على جهازك."],
+   ["إيه دقة النموذج؟","بتختلف من شخص لشخص، والنتايج الضعيفة بتتعرض زي القوية. شوف التجارب والحدود."],
+   ["هل محتاج جهاز EEG؟","لا للعرض الحالي لأنه شغال على تسجيلات حقيقية. الجهاز خطوة مستقبلية."]
+  ]:[
+   ["Does it read thoughts?","No. It classifies one thing only: imagined left fist vs imagined right fist, from public EEG data."],
+   ["Where does the data come from?","From the public PhysioNet EEG Motor Movement/Imagery dataset. Every number shown for it comes from that recording."],
+   ["Is my data sent to a server?","No. Any file you load is processed in your browser and stays on your device."],
+   ["How accurate is the model?","It varies from person to person, and weak results are shown as plainly as strong ones. See Experiments and Limits."],
+   ["Do I need an EEG device?","Not for the current demo, which runs on real recordings. A device is future work."]
+  ];
+  $$("hFaq").innerHTML=q.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join("");
+}
 function applyLang(){
-  fillI18n();renderStatic();renderMsg();
+  fillI18n();renderHome2();renderStatic();setTimeout(animHome,30);renderMsg();
   $("demoBanner").innerHTML=L().demoBanner;$("demoStats").textContent=L().stats(D.stats);$("selfcheck").textContent=L().chk(...window.NB_CHK);
   demoP.q("play").textContent=L().playb;userP.q("play").textContent=L().playb;
   fillI18n.call(null);

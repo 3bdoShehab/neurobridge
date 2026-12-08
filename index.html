@@ -160,6 +160,17 @@ nav a{border-radius:999px!important}
 #p-lamp .hist i{width:14px;height:14px;border-radius:4px;display:block;background:#24324f}
 #p-lamp .hist i.ok{background:var(--ok)}#p-lamp .hist i.no{background:var(--bad)}
 #p-lamp .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#3b2a12;color:#fbbf24;border:1px solid #6b4a12}
+/* ---- hand control page ---- */
+#p-hand .state{font-size:24px;font-weight:800;margin:0 0 8px}
+#p-hand canvas{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#0a1424}
+#p-hand #hdTilt{max-width:300px;margin:0 auto}
+#p-hand .hrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:7px 2px;font-size:14px}
+#p-hand .hrow span{color:var(--mute)}
+#p-hand .hrow b{font-weight:700;direction:ltr;font-variant-numeric:tabular-nums}
+#p-hand .hstop{display:block;width:100%;margin-top:10px;padding:16px;font-family:inherit;font-size:17px;font-weight:800;letter-spacing:.05em;border:0;border-radius:12px;background:#d92d20;color:#fff;cursor:pointer;touch-action:manipulation;box-shadow:0 6px 20px rgba(217,45,32,.28)}
+#p-hand .hstop.on{background:#b42318}
+#p-hand .hint{font-size:12.5px;color:var(--mute);margin:8px 0 0;text-align:center}
+
 </style>
 </head>
 <body>
@@ -176,6 +187,7 @@ nav a{border-radius:999px!important}
   <a href="#/how" data-p="how" data-i="n_how"></a>
   <a href="#/ecog" data-p="ecog" data-i="n_ecog"></a>
   <a href="#/lamp" data-p="lamp" data-i="n_lamp"></a>
+  <a href="#/hand" data-p="hand" data-i="n_hand"></a>
   <a href="#/limits" data-p="limits" data-i="n_limits"></a>
   <span class="sp"></span>
   <button id="menuBtn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
@@ -380,6 +392,35 @@ nav a{border-radius:999px!important}
 <p data-en="Data: BCI Competition IV dataset 4 (public). Per patient: 62/48/64 ECoG channels at 1000 Hz. Features: slow signal plus log power in 8-30, 60-100 and 100-200 Hz in 50 ms steps over the last 0.5 s, then ridge regression. The regularisation was chosen on the last 20% of the training block; the test block was used once, with labels from the official release. The numbers are correlations, not accuracy, and cover 3 patients, so they are not comparable with the EEG accuracies and should not be generalised to the population." data-ar="الداتا: BCI Competition IV dataset 4 (عامة). لكل مريض 62/48/64 قناة ECoG بسرعة 1000 هرتز. الخصائص: الإشارة البطيئة + لوغاريتم القدرة في 8-30 و60-100 و100-200 هرتز كل 50 ملي ثانية لآخر نص ثانية، وبعدها ridge regression. قيمة التنظيم اتختارت من آخر 20% من التدريب، واختبار الداتا استُخدم مرة واحدة بالليبلز الرسمية. الأرقام ارتباط مش دقة، وعلى 3 مرضى بس، فمينفعش تتقارن مباشرة بدقة EEG ولا تتعمم."></p></section>
 </div>
 
+
+<!-- ================================================================ HAND CONTROL -->
+<div class="page" id="p-hand">
+  <h1 class="h2x" data-en="Hand control: tilt the phone" data-ar="تحكم بالإيد: ميل الموبايل"></h1>
+  <div class="notice warn" data-en="Live from this phone's accelerometer. In the product: a glove or forearm EMG." data-ar="حي من حساس الحركة في الموبايل. في المنتج: قفاز أو EMG على الساعد."></div>
+  <div class="grid2">
+    <div class="col">
+      <div class="card">
+        <h2 data-en="Chair" data-ar="الكرسي"></h2>
+        <div class="state" id="hdState">–</div>
+        <canvas id="hdFloor" width="760" height="420"></canvas>
+        <button id="hdStop" class="hstop" type="button" data-en="HAND STOP" data-ar="إيقاف فوري"></button>
+        <p class="hint" data-en="Back to neutral releases the stop." data-ar="رجّع الموبايل لوضعه الطبيعي عشان تفك الإيقاف."></p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h2 data-en="Tilt" data-ar="الميل"></h2>
+        <canvas id="hdTilt" width="360" height="360"></canvas>
+        <div class="hrow"><span data-en="tilt" data-ar="الميل"></span><b id="hdTiltV">–</b></div>
+        <div class="hrow"><span data-en="command" data-ar="الأمر"></span><b id="hdCmd">–</b></div>
+        <div class="hrow"><span data-en="sensor" data-ar="الحساس"></span><b id="hdSens">–</b></div>
+        <div class="controls" id="hdGate"><button class="primary" id="hdStart" type="button" data-en="Start" data-ar="ابدأ"></button></div>
+        <div class="hint" id="hdErr" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="page" id="p-lamp">
 <h1 class="h2x" data-en="Lamp demo: EEG left / right imagery" data-ar="عرض اللمبة: تخيّل حركة اليد شمال / يمين"></h1>
 <div class="notice warn" data-en="This is a <b>replay of recorded data</b>, not live thought control. Each step is a real, previously recorded EEG trial (PhysioNet) from a person the model never saw during training. The model reads the trial and decides left or right. No headset is connected to this page." data-ar="ده <b>إعادة عرض لبيانات متسجلة</b> مش تحكم حي بالتفكير. كل خطوة هي تجربة EEG حقيقية متسجلة قبل كده (PhysioNet) من شخص النموذج ماشافوش وقت التدريب. النموذج بيقرا التجربة ويقرر شمال ولا يمين. مفيش سماعة متوصلة بالصفحة دي." data-html></div>
@@ -458,13 +499,13 @@ const S = D.subject;
 /* ============================================================ TEXT (EN / AR) */
 const T = {
 en:{
- n_home:"Home",n_demo:"Live demo",n_data:"Your data",n_exp:"Experiments",n_how:"How it works",n_limits:"Limits & roadmap",n_ecog:"Fingers (ECoG)",n_lamp:"Lamp demo",
+ n_home:"Home",n_demo:"Live demo",n_data:"Your data",n_exp:"Experiments",n_how:"How it works",n_limits:"Limits & roadmap",n_ecog:"Fingers (ECoG)",n_lamp:"Lamp demo",n_hand:"Hand control",
  h_title:"NeuroBridge: From Neural Signals to Digital Knowledge",
- h_lead:"A research project that studies whether patterns in brain activity (EEG) can be recorded, processed and classified by machine learning. This site includes a working prototype: it runs a real EEG pipeline in your browser, on real recordings, and lets you bring your own data.",
+ h_lead:`A research project on whether brain activity (EEG) can be recorded, processed and classified by machine learning. This site runs a real EEG pipeline in your browser on real recordings, and lets you bring your own data.`,
  cta_demo:"Watch the live demo",cta_data:"Try your own data",
- h_not:"<b>What NeuroBridge is not:</b> it does not read thoughts, extract memories, transfer knowledge or send anything from one brain to another. The only thing classified here is <b>imagined left fist vs imagined right fist</b> (motor imagery) from public data.",
+ h_not:`<b>What NeuroBridge is not:</b> it does not read thoughts, extract memories, transfer knowledge or send anything between brains. The only thing classified here is <b>imagined left vs right fist</b> (motor imagery) from public data.`,
  h_status:"Project status",h_legend:"How to read the labels on this site",
- lg_real:"A recording from the public PhysioNet EEG Motor Movement/Imagery dataset, embedded in this page. Every number shown for it comes from that recording.",
+ lg_real:`A public PhysioNet motor-imagery recording embedded in this page. Every number shown for it comes from that recording.`,
  lg_user:"A file you loaded in this browser tab. It never leaves your computer: there is no server.",
  lg_live:"A signal streamed from a device over USB serial. Experimental, not tested with real hardware yet.",
  lg_plan:"Planned or proposed work. Not built, not claimed.",
@@ -480,19 +521,18 @@ en:{
  acc_sub:(c,n)=>`${c} of ${n} test trials correct`,training_t:"training trial (not counted)",tr_note:"This trial was used to train the model, so it is not counted in the accuracy.",
  nolabel:"No labelled trials in this data: showing live band power only. No classifier is run.",
  real_b:"REAL RECORDING",user_b:"YOUR DATA",live_b:"LIVE DEVICE (experimental)",
- demoBanner:`<b>What is being classified:</b> motor imagery only: imagining a LEFT fist (T1) versus a RIGHT fist (T2). Nothing else.<br><b>Data:</b> real EEG from PhysioNet EEG Motor Movement/Imagery, participant S${S}, run ${D.replay_run}. Every number comes from that recording.<br><b>Model:</b> trained per participant on S${S}'s runs ${D.train_runs.join(" and ")}. The replayed run was never used for training. <b>This is not thought reading</b> and not brain-to-brain transfer.`,
- stats:s=>`Honest context: on this participant the model scored ${(s.test_acc_python*100).toFixed(1)}% on ${s.test_trials} replayed trials. S${S} was chosen for the best cross-validation on the training runs (${(s.cv_train*100).toFixed(0)}%), not by looking at run ${D.replay_run}. With the same method, run-${D.replay_run} accuracy across all 30 participants averages ${(s.all30_mean*100).toFixed(1)}% (SD ${(s.all30_sd*100).toFixed(1)}%, range ${(s.all30_min*100).toFixed(0)}-${(s.all30_max*100).toFixed(0)}%), with only ${s.test_trials} test trials each. Results are not stable across people. Confidence is the logistic of the LDA score; with 30 training trials it is overconfident, so read it as a score, not a calibrated probability.`,
+ demoBanner:`<b>Classified:</b> motor imagery only: imagined LEFT fist (T1) vs RIGHT fist (T2). Nothing else.<br><b>Data:</b> real PhysioNet EEG, participant S${S}, run ${D.replay_run}; every number comes from that recording.<br><b>Model:</b> trained per participant on S${S}'s runs ${D.train_runs.join(" and ")}; the replayed run was never used for training. <b>Not thought reading</b>, not brain-to-brain transfer.`,
+ stats:s=>`Honest context: on this participant the model scored ${(s.test_acc_python*100).toFixed(1)}% on ${s.test_trials} replayed trials. S${S} was picked for the best cross-validation on the training runs (${(s.cv_train*100).toFixed(0)}%), not by looking at run ${D.replay_run}. The same method averages ${(s.all30_mean*100).toFixed(1)}% on run ${D.replay_run} across all 30 participants (SD ${(s.all30_sd*100).toFixed(1)}%, range ${(s.all30_min*100).toFixed(0)}-${(s.all30_max*100).toFixed(0)}%), with only ${s.test_trials} test trials each; results are not stable across people. Confidence is the logistic of the LDA score and is overconfident with 30 training trials, so read it as a score, not a calibrated probability.`,
  chk:(m,n,d)=>`Self-check: the JavaScript pipeline reproduces the Python features and decisions on ${m} of ${n} trials (largest feature difference ${d.toExponential(1)}).`,
  /* data page */
- d_title:"Bring your own data",d_lead:"Load a recording, train a model on it in this page, and see an honest test accuracy. Everything runs in your browser. Nothing is uploaded anywhere.",
+ d_title:"Bring your own data",d_lead:`Load a recording, train a model on it here, and see an honest test accuracy. Everything runs in your browser; nothing is uploaded.`,
  d_in:"1. Data input",d_drop:"Drop one or more files here, or click to choose (.edf from PhysioNet, or .csv)",d_ex:`Load example: S${S} runs 4, 8, 12 (real)`,d_dl:"Download sample CSV",d_fs:"CSV sampling rate (Hz):",
  d_fmt:"<b>CSV format:</b> one row per sample, one column per channel, optional header with channel names (e.g. C3,Cz,C4). An optional column named <code>label</code> holds T0/T1/T2 (or 0/1/2) where a trial starts. <b>EDF:</b> PhysioNet motor-imagery files (runs 4, 8, 12 have T1/T2 annotations). Data is resampled to 160 Hz.",
  d_train:"2. Train and test (per participant)",d_band:"Band-pass filter",d_comp:"CSP filters",d_shr:"LDA shrinkage",
- d_split_old:"Split: if you load 2 or more files, the LAST file is the test set and the others are training. With 1 file, the first 60% of its trials train the model and the last 40% test it. The test trials are never used to fit anything.",
  d_pack:"Load example pack (10 participants, real)",d_mode:"Evaluation mode",m_within:"Within participant",m_cross:"Cross-participant (leave one participant out)",m_calib:"Calibration (new person)",d_target:"Participant (test / new person)",d_k:"Calibration trials",d_w:"Calibration trial weight",d_auto:"Choose band / CSP / shrinkage automatically, using cross-validation on training trials only",
- help_within:"Within participant: train and test on the same person. 2+ runs of that person: the last run is the test set. One run: first 60% of trials train, last 40% test.",
- help_cross:"Cross-participant: for each participant, train on all the OTHER participants and test on that person (like Exp 13). Needs 3+ participants. The person tested is never in training.",
- help_calib:"Calibration: pre-train on the other participants, then add the first K trials of the new person, and test on that person's remaining trials. The page compares three models on the same test trials: other people only, new person only (K trials), and both.",
+ help_within:`Within participant: train and test on the same person. Two or more runs: the last run is the test set. One run: first 60% of trials train, last 40% test.`,
+ help_cross:`Cross-participant: for each participant, train on all the others and test on that person (like Exp 13). Needs 3+ participants; the person tested is never in training.`,
+ help_calib:`Calibration: pre-train on the other participants, then add the first K trials of the new person and test on their remaining trials. Three models are compared on the same test trials: other people only, new person only (K trials), and both.`,
  pk_loading:"Loading example pack...",pk_fail:"Could not load eeg_example_pack.js. Keep it in the same folder as index.html.",
  r_cross_h:"Cross-participant results (each row: model trained on all other participants)",r_part:"Participant",r_n:"Trials",r_ba:"Balanced acc.",r_p:"p vs chance",
  r_mean:"Mean balanced accuracy",r_pooled:"Pooled accuracy (all test trials)",r_abv:"Participants above / equal / below 50%",r_needcross:"Cross-participant mode needs at least 3 participants (set the Participant column in the file list).",
@@ -501,11 +541,11 @@ en:{
  c_test:(n,k)=>`Same ${n} test trials for all three. The first ${k} trials of this person are used only for calibration.`,
  c_few:"This person has too few trials for that K. Lower K.",needTarget:"Pick a participant with labelled trials.",
  auto_msg:(b,c,s)=>`Auto-selected on training data only: band ${b}, ${c} CSP filters, shrinkage ${s}.`,
- r_mode:"Mode", n_msg:"Brain message",m_title:"Brain message demo (two choices, replayed recordings)",m_note:"<b>What this is:</b> a demonstration of how a two-choice BCI can carry a short message. Each bit is one real, recorded left-or-right imagery trial that the model has never seen; the model's output (0 = left, 1 = right) is the received bit. <b>Nothing is sent between people.</b> The recordings stand in for a sender. The bit error rate you see is real for these recordings. It does not show thought transfer.",m_person:"Person",m_model:"Model",m_cross:"Trained on the other 10 people",m_own:"Trained on this person's own runs 4+8",m_what:"Message",m_rep:"Repetitions per bit",m_send:"Send message",m_stats:"How reliable is it? (this person, this model)",m_calt:"Own-data training vs other people's data",
+ r_mode:"Mode", n_msg:"Brain message",m_title:"Brain message demo (two choices, replayed recordings)",m_note:`<b>What this is:</b> how a two-choice BCI can carry a short message. Each bit is one real recorded left-or-right trial the model never saw; the model's output (0 = left, 1 = right) is the received bit. <b>Nothing is sent between people.</b> The recordings stand in for a sender; the bit error rate is real for these recordings. It does not show thought transfer.`,m_person:"Person",m_model:"Model",m_cross:"Trained on the other 10 people",m_own:"Trained on this person's own runs 4+8",m_what:"Message",m_rep:"Repetitions per bit",m_send:"Send message",m_stats:"How reliable is it? (this person, this model)",m_calt:"Own-data training vs other people's data",
 m_caltxt:"For each person: accuracy of a model trained on <b>their own</b> first 30 trials (tested on their 15 later trials), and accuracy of a model trained on <b>the other people</b> (tested on all 45 of their trials). Real PhysioNet recordings, same CSP + LDA method, no tuning.",
 mc_head:["Person","Own-trained (n=15)","Others-trained (n=45)"],mc_mean:"Mean of the 11 people",
-mc_note:(oa,ca,o29)=>`Own-data training averaged ${oa}% and other-people training averaged ${ca}%: with only 30 training trials, training on yourself was <b>not</b> better on average. S29 is one person (${o29}%), picked as the best of 30 using only training runs. It shows what a good case looks like, not what to expect in general. Chance is 50%.`,
-l_not:"What this project does not show",notl:["Thought transfer or reading thoughts: not achieved. It is a long-term goal of the whole field, not a result of this project.","Experiment 16 (CAT vs DOG, imagined animal sounds) found no result above chance with the public data we had (51% on 98 trials).","All recordings are from healthy volunteers in a lab, processed offline. No live EEG device was tested.","Only two choices (imagined left or right fist), 3 channels, and about 60% accuracy between people. The message demo needs repetition to be usable and is slow.","Numbers from a single person (such as S29, 93%) do not describe other people."],
+mc_note:(oa,ca,o29)=>`Own-data training averaged ${oa}% and other-people training ${ca}%: with only 30 training trials, training on yourself was <b>not</b> better on average. S29 is one person (${o29}%), picked as the best of 30 using only training runs; it shows a good case, not what to expect. Chance is 50%.`,
+l_not:"What this project does not show",notl:[`Thought transfer or reading thoughts: not achieved; a long-term goal of the field, not a result of this project.`,`Experiment 16 (CAT vs DOG, imagined animal sounds) found no result above chance with the public data we had (51% on 98 trials).`,`All recordings are from healthy volunteers in a lab, processed offline. No live EEG device was tested.`,`Only two choices (imagined left or right fist), 3 channels, about 60% across people. The message demo needs repetition and is slow.`,`Numbers from a single person (such as S29, 93%) do not describe other people.`],
 m_ph:["YES","NO","HELP","OK"],m_wordopt:"Word: HI (5 bits per letter)",m_phopt:p=>"Phrase: "+p,
 m_sent:"Sent (intended bits)",m_rx:"Received",m_bit:"Bit",m_trials:"Decoder outputs for the trials used",m_vote:"Vote",m_ok:"correct",m_bad:"wrong",m_ber:(e,n)=>`Bit errors: ${e} of ${n}`,
 m_pool:(a,n)=>`Real accuracy of this model on this person's ${n} trials: <b>${a}%</b> (chance 50%).`,
@@ -513,28 +553,28 @@ m_res:(r,a)=>`<b>Resampling real trials</b> (2000 messages, not new recordings):
 m_sim:(r,a)=>`<b>Simulated</b> (formula, assumes trials are independent and equally accurate): majority vote of ${r} gives ${a}% per bit. This is arithmetic, not a measurement.`,
 n_more:"More evidence",x_title:"More evidence: other datasets and methods",x_lead:"Extra experiments on public datasets, with chance levels and per-dataset numbers. Negative and small results are shown as they are.",x_body:"<div class=\"card\"><h2>Exp 18: does aligning people\u2019s signals help? (PhysioNet, 30 people)</h2><p>Euclidean Alignment (EA) rescales each person\u2019s signals so their average covariance matches, using only unlabelled trials. Leave-one-person-out, same CSP + LDA, no tuning.</p><table><tr><th>Method</th><th>Balanced accuracy (mean \u00b1 SD over 30 people)</th><th>People above 50%</th></tr><tr><td>No alignment</td><td>59.7% \u00b1 11.8%</td><td>26 / 30</td></tr><tr><td>With EA</td><td>60.8% \u00b1 12.8%</td><td>24 / 30</td></tr></table><p><b>Result:</b> EA gained +1.1 points, better for 20 people and worse for 10, Wilcoxon p = 0.056. That is <b>not</b> a clear gain. Adding 15 of the new person\u2019s own trials to the training set (a simple calibration) gave 60.5% without EA and 60.2% with EA, so no gain either.</p></div><div class=\"card\"><h2>Exp 19: two more public motor-imagery datasets (left vs right hand)</h2><p>From MOABB. Only channels C3, Cz, C4 were used, with the same 13-30 Hz band, 0.5-3.5 s window, CSP + LDA. Per-dataset numbers, not averaged.</p><table><tr><th>Dataset (people)</th><th>Other people (no alignment)</th><th>Other people (EA)</th><th>Same person, later sessions</th></tr><tr><td>BNCI2014_004 (9)</td><td>66.1% \u00b1 8.8% (9/9 above 50%)</td><td>67.5% \u00b1 9.4% (9/9)</td><td>69.6% \u00b1 10.6%</td></tr><tr><td>BNCI2014_001 (9)</td><td>57.4% \u00b1 7.2% (7/9)</td><td>64.0% \u00b1 8.3% (8/9; better for 8, worse for 0)</td><td>65.1% \u00b1 10.0%</td></tr><tr><td>PhysioNet (30)</td><td>59.7% \u00b1 11.8% (26/30)</td><td>60.8% \u00b1 12.8% (24/30)</td><td>not run (only 45 trials each)</td></tr></table><p><b>Result:</b> accuracy depends a lot on the dataset (57% to 66% across people, 65% to 70% for the same person on later days). EA helped clearly on one dataset (BNCI2014_001, +6.6 points), a little on another (+1.3), and not significantly on PhysioNet. The numbers are modest everywhere. Same-person testing on later sessions was only slightly higher than testing on other people.</p></div><div class=\"card\"><h2>Exp 20: does training on more people help? (PhysioNet)</h2><table><tr><th>People used for training</th><th>No alignment</th><th>With EA</th></tr><tr><td>1</td><td>52.5%</td><td>55.7%</td></tr><tr><td>3</td><td>55.6%</td><td>58.1%</td></tr><tr><td>5</td><td>56.9%</td><td>59.0%</td></tr><tr><td>10</td><td>58.6%</td><td>59.0%</td></tr><tr><td>20</td><td>59.5%</td><td>60.4%</td></tr><tr><td>29</td><td>59.7%</td><td>60.8%</td></tr></table><p><b>Result:</b> yes, but it levels off near 60%. Going from 10 to 29 people added about 1 point. More people of this kind of data will not by itself reach a high number. Each size uses 5 random subsets of people (fixed seed).</p></div><div class=\"card\"><h2>Exp 21: P300 (detecting the item a person is attending to)</h2><p>MOABB BNCI2014_009, 10 people, 16 channels, one flash = one epoch (1 in 6 flashes is a target). Shrinkage LDA, no tuning. AUC 0.5 and balanced accuracy 50% are chance.</p><table><tr><th>Test</th><th>AUC (mean \u00b1 SD)</th><th>Balanced accuracy</th></tr><tr><td>Same person, last session (trained on sessions 1-2)</td><td>0.928 \u00b1 0.046</td><td>81.7% \u00b1 6.4%</td></tr><tr><td>Other people (leave-one-person-out)</td><td>0.867 \u00b1 0.053</td><td>69.1% \u00b1 8.7%</td></tr></table><p><b>Result:</b> the P300 response is much easier to detect than left/right imagery. This is a single-flash detector. A real speller averages many flashes and picks a letter, which this page does not run or claim.</p></div><div class=\"card\"><h2>Exp 22: SSVEP (which flickering light is the person looking at?)</h2><p>MOABB Kalunga2016, 12 people, 8 channels, 2 s windows, lights at 13, 17 and 21 Hz. Method: CCA with sine/cosine references. It needs no training data, so there is nothing to tune. Chance = 33.3% (rest trials excluded).</p><table><tr><th>Result</th><th>Value</th></tr><tr><td>Mean accuracy \u00b1 SD over 12 people</td><td>74.8% \u00b1 17.5%</td></tr><tr><td>Range</td><td>41.7% to 95.8%</td></tr><tr><td>People above chance</td><td>12 / 12</td></tr><tr><td>Correct trials</td><td>546 / 720</td></tr></table><p><b>Result:</b> looking at a flickering light is far easier to decode than imagining a movement. It still varies a lot between people. Choosing among 3 lights is a choice the person makes with their eyes, not a thought being read.</p></div><div class=\"notice warn\">All numbers here are from real public recordings, offline, with fixed settings and no tuning on test data. Datasets: PhysioNet EEG Motor Movement/Imagery; MOABB (Jayaram and Barachant, 2018) datasets BNCI2014_001, BNCI2014_004, BNCI2014_009 and Kalunga2016. None of this reads thoughts. Pooled trial counts are not independent, so rely on the per-person spread.</div>",
 n_db:"Recordings",db_title:"Recordings database",db_lead:"Save recordings and results in this browser, rename, delete, compare and replay them, and export or import them as files.",
- db_note:"<b>Where the data lives:</b> in your browser's IndexedDB on this device only. There is no server and nothing is sent anywhere. Clearing browser data deletes it, so export a JSON backup. <b>Storing and replaying a recording is ordinary digital data handling.</b> It does not transmit anything to another person, and no one can receive or understand a signal from a stored recording.",
+ db_note:`<b>Where the data lives:</b> in your browser's IndexedDB on this device only. No server, nothing sent anywhere. Clearing browser data deletes it, so export a JSON backup. <b>Storing and replaying a recording is ordinary data handling:</b> it transmits nothing to another person, and no one can receive or understand a signal from a stored recording.`,
  db_rec:"Saved recordings",db_exp:"Export all (JSON)",db_imp:"Import JSON",db_logcsv:"Export experiment log (CSV)",db_clear:"Delete everything",db_confirm:"Delete all saved recordings and results from this browser?",
  db_name:"Name",db_src:"Source",db_dur:"Length",db_date:"Saved",db_replay:"Replay",db_use:"Use for training",db_del:"Delete",db_empty:"No saved recordings yet. On the Your data page, load data and press Save to database.",
  db_nores:"No saved results yet.",db_stor:"Browser storage used",db_recs:"recordings",db_ress:"results",db_results:"Saved training results",
- db_compare:"Compare selected recordings",db_pick2:"Tick at least two recordings.",db_chan:"Channel:",db_cmpnote:"Average band power over the whole recording (log10 µV², up to 40 windows of 3 s). Different people and sessions differ a lot, so compare patterns, not single numbers.",
+ db_compare:"Compare selected recordings",db_pick2:"Tick at least two recordings.",db_chan:"Channel:",db_cmpnote:`Average band power over the whole recording (log10 µV², up to 40 windows of 3 s). People and sessions differ a lot, so compare patterns, not single numbers.`,
  db_save_runs:"Save loaded data to database",db_save_dev:"Save device capture",db_save_res:"Save this result",
  db_saved:k=>k+" recording(s) saved to this browser's database.",db_savedres:"Result saved.",db_nodev:"No device capture to save yet.",db_imported:k=>k+" recording(s) imported.",d_replay2:"Replay",
- l_vis:"Vision (not built, not claimed)",l_vistxt:"<p>The idea: record a signal, store it as digital data, send it, and have another person receive and understand it. The first half is ordinary engineering and works in this site (record, store, replay, export). <b>The second half does not exist in science today:</b> there is no method that makes another person's brain understand a stored or transmitted EEG signal. NeuroBridge does not claim it. It stays here as a long-term research question, to be studied carefully, with ethics approval, if it is ever studied at all.</p>", d_btn:"Train model",d_res:"3. Result",d_log:"Experiment log",d_logwarn:"Careful: if you try many settings and keep the one with the best test accuracy, that number is optimistic. It is tuned on the test set. Report the spread, not the best row.",
- d_dev:"Live EEG device (experimental)",d_devtxt:"Streams numbers from a device over <b>USB serial</b> (Chrome or Edge, needs HTTPS or localhost). The device must print one line per sample: comma-separated numbers, one per channel. <b>Not tested with real hardware.</b> Single-channel devices give a live signal and band power, not motor-imagery classification.",
+ l_vis:"Vision (not built, not claimed)",l_vistxt:`<p>The idea: record a signal, store it as digital data, send it, and have another person receive and understand it. The first half is ordinary engineering and works here (record, store, replay, export). <b>The second half does not exist in science today:</b> no method makes another person's brain understand a stored or transmitted EEG signal. NeuroBridge does not claim it; it stays a long-term research question, to be studied carefully and with ethics approval, if ever.</p>`, d_btn:"Train model",d_res:"3. Result",d_log:"Experiment log",d_logwarn:"Careful: if you try many settings and keep the one with the best test accuracy, that number is optimistic. It is tuned on the test set. Report the spread, not the best row.",
+ d_dev:"Live EEG device (experimental)",d_devtxt:`Streams numbers from a device over <b>USB serial</b> (Chrome or Edge, needs HTTPS or localhost). The device prints one line per sample: comma-separated numbers, one per channel. <b>Not tested with real hardware.</b> Single-channel devices give a live signal and band power, not motor-imagery classification.`,
  d_devfs:"Device sampling rate (Hz)",d_devbaud:"Baud rate",d_devbtn:"Connect device",d_replay:"4. Replay with your model",
  loaded:"loaded",ch:"channels",trials:"labelled trials",nodata:"Load data first.",needTrials:"Need at least 8 labelled T1/T2 trials with both classes, and at least 2 of the selected channels.",
  useCh:"Channels to use (for motor imagery pick C3, Cz, C4):",
  r_train:"Training trials",r_test:"Test trials",r_cv:"Cross-validation on training trials",r_acc:"Test accuracy",r_base:"Baseline (always the training majority class)",r_conf:"Confusion matrix (rows = known, columns = predicted)",
- r_ctx:`Context: on the embedded S${S} example with the default settings, test accuracy is ${(D.stats.test_acc_python*100).toFixed(1)}% on run ${D.replay_run}, but the same method averages ${(D.stats.all30_mean*100).toFixed(1)}% across 30 participants. Small test sets are noisy: with ${"15"} trials one trial is 6.7 points.`,
+ r_ctx:`Context: on the embedded S${S} example with default settings, test accuracy is ${(D.stats.test_acc_python*100).toFixed(1)}% on run ${D.replay_run}, but the same method averages ${(D.stats.all30_mean*100).toFixed(1)}% across 30 participants. Small test sets are noisy: with 15 trials one trial is 6.7 points.`,
  r_noise:n=>`With only ${n} test trials, one trial changes the accuracy by ${(100/n).toFixed(1)} points. Treat this as a rough estimate.`,
  dev_unsup:"Web Serial is not available in this browser. Use Chrome or Edge on a computer.",dev_conn:"connected, streaming",dev_err:"device error: ",
  /* experiments */
- e_title:"Experiments and results",e_lead:"Numbers reported in the project document. Experiments 2-7 are eyes open vs closed; 13-15 are motor imagery on 30 participants (PhysioNet). These were produced by the project's Python notebooks, not by this page.",
+ e_title:"Experiments and results",e_lead:`Numbers from the project document. Experiments 2-7: eyes open vs closed; 13-15: motor imagery on 30 participants (PhysioNet). They come from the project's Python notebooks, not from this page.`,
  e2:"Exp 2-3: alpha power, eyes open vs closed",e47:"Exp 4-7: eyes open vs closed, Random Forest accuracy",e13:"Motor imagery (Exp 13-15)",e14:"Exp 14: statistics",e15:"Exp 15: confusion matrix",
  e_note:"Eyes open vs closed is an easy, strong signal (alpha rhythm). Motor imagery from 3 channels is much harder: about 60% on 30 participants, with large differences between people. None of this is semantic thought decoding.",
- e16:"Experiment 16: CAT vs DOG (imagined animal sounds)",e16txt:"<p><b>Data:</b> OpenNeuro ds004517 (7 participants, BioSemi 64 channels, 2048 Hz), public. Each trial shows an image (always the same one cat image or one dog image), then 5 s of imagining the animal's sound. <b>Linkage verified:</b> all 7 event files have 14 cat/dog trials each (7 cat, 7 dog), and each image event is followed by its own imagery event 2.1-2.6 s later, so every trial was matched to its label by sample index in the raw EEG file.</p><p><b>Method (fixed before looking at results, no tuning):</b> ear-reference, 256 Hz, window 0.5-5 s after the imagery cue, log band power (theta, alpha, beta, low gamma) on 64 channels, shrinkage LDA. Cross-participant = leave-one-participant-out. p-values from a binomial test and from a label-permutation test.</p><p><b>Result: no evidence above chance.</b> Cross-participant 50/98 trials correct (balanced accuracy 51.0% &plusmn; 15.1% across participants), binomial p = 0.46, permutation p = 0.48. Within-participant (7-fold CV, only 14 trials each): 42.9% mean, which is at or below chance. A control window before the image appears (labels cannot be known yet) gave 58.2% (permutation p = 0.14), which shows how far chance alone wanders with 98 trials.</p><p><b>What this means:</b> with this small public dataset, simple band-power features cannot tell imagined cat from imagined dog sounds. It is a negative result, not a failure of the code, and it does not show the signals contain no information. Only 98 trials in total and no tuning were used.</p>",
-e17:"Experiment 17: awake vs asleep and sleep stages",e17txt:"<p><b>Data:</b> PhysioNet Sleep-EDF Expanded (sleep-cassette), night 1 of the first 10 subjects (SC4001 to SC4091, chosen by a fixed rule, not by score), 2 EEG channels (Fpz-Cz, Pz-Oz), 100 Hz, 30-second epochs labelled by human scorers. Wake was trimmed to 30 min before and after sleep, 9,913 epochs in total.</p><p><b>Method:</b> log band power (delta, theta, alpha, sigma, beta) on both channels, shrinkage LDA, leave-one-subject-out, so every person is tested by a model that never saw them. No tuning.</p><table><tr><th></th><th>Balanced accuracy (mean &plusmn; SD over 10 people)</th><th>Range</th><th>Chance</th><th>Wilcoxon p</th></tr><tr><td>Awake vs asleep</td><td>94.7% &plusmn; 1.9%</td><td>90.6-96.7%</td><td>50%</td><td>0.001</td></tr><tr><td>5 stages (W, N1, N2, N3, REM)</td><td>76.6% &plusmn; 5.0%</td><td>68.7-83.2%</td><td>20%</td><td>0.001</td></tr></table><p>Always guessing the most common class would give 81.8% accuracy for awake/asleep and 43.7% for 5 stages, so balanced accuracy is used. Recall per stage across people: W 74%, N1 59%, N2 72%, N3 86%, REM 81%.</p><p><b>Caveats:</b> healthy adults, one night each, scored by experts on the same recordings; 10 people only; wake was trimmed. This tells sleep from wake in a lab recording. It does not read thoughts. Source: Kemp et al., Sleep-EDF Expanded, PhysioNet (Open Data Commons Attribution License).</p>",
+ e16:"Experiment 16: CAT vs DOG (imagined animal sounds)",e16txt:`<p><b>Data:</b> OpenNeuro ds004517 (7 participants, BioSemi 64 channels, 2048 Hz), public. Each trial shows an image (one cat or one dog image), then 5 s of imagining the animal's sound. <b>Linkage verified:</b> all 7 event files have 14 cat/dog trials each (7 cat, 7 dog), and each image event is followed by its imagery event 2.1-2.6 s later, so every trial was matched to its label by sample index.</p><p><b>Method (fixed before looking at results, no tuning):</b> ear-reference, 256 Hz, window 0.5-5 s after the imagery cue, log band power (theta, alpha, beta, low gamma) on 64 channels, shrinkage LDA. Cross-participant = leave-one-participant-out; p-values from a binomial test and a label-permutation test.</p><p><b>Result: no evidence above chance.</b> Cross-participant 50/98 trials correct (balanced accuracy 51.0% &plusmn; 15.1%), binomial p = 0.46, permutation p = 0.48. Within-participant (7-fold CV, 14 trials each): 42.9% mean, at or below chance. A control window before the image (labels not knowable yet) gave 58.2% (p = 0.14), showing how far chance alone wanders with 98 trials.</p><p><b>What this means:</b> with this small public dataset, simple band-power features cannot tell imagined cat from dog sounds. That is a negative result, not a code failure, and it does not show the signals contain no information.</p>`,
+e17:"Experiment 17: awake vs asleep and sleep stages",e17txt:`<p><b>Data:</b> PhysioNet Sleep-EDF Expanded (sleep-cassette), night 1 of the first 10 subjects (SC4001 to SC4091, chosen by a fixed rule, not by score), 2 EEG channels (Fpz-Cz, Pz-Oz), 100 Hz, 30-second epochs labelled by human scorers. Wake trimmed to 30 min before and after sleep; 9,913 epochs.</p><p><b>Method:</b> log band power (delta, theta, alpha, sigma, beta) on both channels, shrinkage LDA, leave-one-subject-out, so every person is tested by a model that never saw them. No tuning.</p><table><tr><th></th><th>Balanced accuracy (mean &plusmn; SD over 10 people)</th><th>Range</th><th>Chance</th><th>Wilcoxon p</th></tr><tr><td>Awake vs asleep</td><td>94.7% &plusmn; 1.9%</td><td>90.6-96.7%</td><td>50%</td><td>0.001</td></tr><tr><td>5 stages (W, N1, N2, N3, REM)</td><td>76.6% &plusmn; 5.0%</td><td>68.7-83.2%</td><td>20%</td><td>0.001</td></tr></table><p>Guessing the most common class would give 81.8% for awake/asleep and 43.7% for 5 stages, so balanced accuracy is used. Recall per stage: W 74%, N1 59%, N2 72%, N3 86%, REM 81%.</p><p><b>Caveats:</b> healthy adults, one night each, scored by experts on the same recordings; 10 people only; wake trimmed. This tells sleep from wake in a lab recording; it does not read thoughts. Source: Kemp et al., Sleep-EDF Expanded, PhysioNet (Open Data Commons Attribution License).</p>`,
  /* how */
  w_title:"How the pipeline works",w_play:"Try the filter on a real segment",w_playtxt:"Real C3 signal from the embedded recording (10 s). Gray: raw. Colored: after the chosen band-pass filter.",
  how:[["1. Record","EEG measures tiny voltage changes on the scalp. Here: 3 channels (C3, Cz, C4) over the motor cortex, 160 Hz, from a public dataset."],["2. Band-pass filter","Keep only the frequency band that changes during motor imagery (mu 8-13 Hz and beta 13-30 Hz) and remove slow drift and noise. In this page the filter runs sample by sample, like it would on a live stream."],["3. Epochs","Cut a window from 0.5 s to 3.5 s after each cue (481 samples). Each window is one trial."],["4. Features","Band power per channel (DFT) and CSP: spatial filters that make the variance differ as much as possible between imagined left and right. Take the log-variance."],["5. Classifier","LDA draws one straight line between the two classes in feature space. Positive score = T2, negative = T1."],["6. Honest evaluation","Test on trials the model never saw, report accuracy next to a baseline, and report the spread across people."]],
@@ -542,17 +582,17 @@ e17:"Experiment 17: awake vs asleep and sleep stages",e17txt:"<p><b>Data:</b> Ph
  l_title:"Limits and roadmap",l_lim:"Scientific limitations",l_road:"Future research (not built)",l_hw:"Hardware (proposed, not purchased)",
  lim:["Only two classes are classified: imagined left vs right fist.","Accuracy about 60% across 30 participants, and between 27% and 100% per person on single runs.","Small data per person (about 45 trials), so results are noisy.","A model is tied to one device and setup. Moving to another EEG device means retraining.","Correlations (for example prediction bias vs accuracy) do not show causes.","Nothing here decodes words, thoughts or memories."],
  road:["Improve signal acquisition and use real EEG hardware.","More reliable neural-pattern classification.","Study more kinds of mental tasks (Exp 16 found nothing above chance with this small dataset).","Cross-participant generalization.","Digital encoding and decoding simulations.","Safe and scientifically valid receiver-side research. A brain-to-brain system is a long-term question, not something built."],
- l_hwtxt:"<p>Proposed: a consumer headset such as NeuroSky MindWave Mobile 2 (single channel, price must be verified, about 4,250 EGP quoted) with a computer for Python processing. An ESP32 and OLED screen are optional extras for showing results. An ESP32 cannot record EEG by itself.</p><p>A single-channel headset cannot reproduce the 3-channel motor-imagery experiments. <b>Safety:</b> never connect DIY circuits to a person while they are connected to mains-powered equipment.</p>",
+ l_hwtxt:`<p>Proposed: a consumer headset such as NeuroSky MindWave Mobile 2 (single channel, price to be verified, about 4,250 EGP quoted) with a computer for Python processing. An ESP32 and OLED screen are optional extras for showing results; an ESP32 cannot record EEG by itself.</p><p>A single-channel headset cannot reproduce the 3-channel motor-imagery experiments. <b>Safety:</b> never connect DIY circuits to a person while they are connected to mains-powered equipment.</p>`,
  foot:"NeuroBridge is a student research project (WE School for Applied Technology). Data: PhysioNet EEG Motor Movement/Imagery Dataset (public). Illustrative visuals on this site are decorative and not data."
 },
 ar:{
- n_home:"الرئيسية",n_demo:"العرض المباشر",n_data:"بياناتك",n_exp:"التجارب",n_how:"إزاي بيشتغل",n_limits:"الحدود والخطة",n_ecog:"الأصابع (ECoG)",n_lamp:"عرض اللمبة",
+ n_home:"الرئيسية",n_demo:"العرض المباشر",n_data:"بياناتك",n_exp:"التجارب",n_how:"إزاي بيشتغل",n_limits:"الحدود والخطة",n_ecog:"الأصابع (ECoG)",n_lamp:"عرض اللمبة",n_hand:"تحكم بالإيد",
  h_title:"NeuroBridge: من الإشارات العصبية إلى المعرفة الرقمية",
- h_lead:"مشروع بحثي بيدرس هل ممكن نسجّل أنماط نشاط المخ (EEG) ونعالجها ونصنفها بالتعلم الآلي. الموقع فيه نموذج أولي شغال: بيشغّل خط معالجة EEG حقيقي في المتصفح على تسجيلات حقيقية، وتقدر تدخل بياناتك.",
+ h_lead:`مشروع بحثي بيدرس هل ممكن نسجّل نشاط المخ (EEG) ونعالجه ونصنفه بالتعلم الآلي. الموقع بيشغّل خط معالجة EEG حقيقي في المتصفح على تسجيلات حقيقية، وتقدر تدخل بياناتك.`,
  cta_demo:"شوف العرض المباشر",cta_data:"جرّب بياناتك",
- h_not:"<b>NeuroBridge مش:</b> بيقرا أفكار، ولا بيستخرج ذكريات، ولا بينقل معرفة، ولا بيبعت حاجة من مخ لمخ. الحاجة الوحيدة اللي بتتصنف هنا هي <b>تخيل القبضة اليسرى مقابل اليمنى</b> (تخيل الحركة) من بيانات عامة.",
+ h_not:`<b>NeuroBridge مش:</b> مابيقراش أفكار، ولا بيستخرج ذكريات، ولا بينقل معرفة، ولا بيبعت حاجة من مخ لمخ. الحاجة الوحيدة اللي بتتصنف هنا هي <b>تخيل القبضة الشمال مقابل اليمين</b> (تخيل الحركة) من بيانات عامة.`,
  h_status:"حالة المشروع",h_legend:"إزاي تقرا العلامات في الموقع",
- lg_real:"تسجيل من قاعدة PhysioNet EEG Motor Movement/Imagery العامة، مدمج في الصفحة. كل رقم بيظهر له جاي من التسجيل ده.",
+ lg_real:`تسجيل من قاعدة PhysioNet لتخيل الحركة مدمج في الصفحة. كل رقم بيظهر له جاي من التسجيل ده.`,
  lg_user:"ملف انت حمّلته في تاب المتصفح. مبيخرجش من جهازك: مفيش سيرفر.",
  lg_live:"إشارة جاية من جهاز عن طريق USB serial. تجريبي ولسه ما اتجرّبش على هاردوير حقيقي.",
  lg_plan:"شغل مخطط أو مقترح. لسه مابُنيش ومش بندّعي إنه موجود.",
@@ -567,18 +607,17 @@ ar:{
  acc_sub:(c,n)=>`${c} من ${n} تجارب اختبار صح`,training_t:"تجربة تدريب (مش محسوبة)",tr_note:"التجربة دي اتستخدمت في تدريب النموذج، فمش محسوبة في الدقة.",
  nolabel:"مفيش تجارب متعلّمة في البيانات دي: بنعرض قدرة النطاقات اللحظية بس. مفيش مصنف شغال.",
  real_b:"تسجيل حقيقي",user_b:"بياناتك",live_b:"جهاز مباشر (تجريبي)",
- demoBanner:`<b>إيه اللي بيتصنف:</b> تخيل الحركة فقط: تخيل القبضة اليسرى (T1) مقابل اليمنى (T2). مفيش حاجة تانية.<br><b>البيانات:</b> EEG حقيقي من PhysioNet EEG Motor Movement/Imagery، المشارك S${S}، التشغيل ${D.replay_run}. كل رقم جاي من التسجيل ده.<br><b>النموذج:</b> متدرّب لكل مشارك على التشغيلين ${D.train_runs.join(" و")} للمشارك S${S}. التشغيل المعروض ماتدربش عليه أبدا. <b>ده مش قراءة أفكار</b> ومش نقل من مخ لمخ.`,
- stats:s=>`للأمانة العلمية: دقة النموذج على المشارك ده ${(s.test_acc_python*100).toFixed(1)}% على ${s.test_trials} تجربة معروضة. S${S} اتختار لأن عنده أعلى تحقق متقاطع على تشغيلات التدريب (${(s.cv_train*100).toFixed(0)}%)، مش من النظر للتشغيل ${D.replay_run}. بنفس الطريقة، متوسط دقة التشغيل ${D.replay_run} على الـ30 مشارك ${(s.all30_mean*100).toFixed(1)}% (انحراف ${(s.all30_sd*100).toFixed(1)}%، من ${(s.all30_min*100).toFixed(0)}% لـ${(s.all30_max*100).toFixed(0)}%) بـ${s.test_trials} تجربة اختبار بس لكل واحد. النتايج مش ثابتة من شخص لشخص. نسبة الثقة هي دالة لوجستية على درجة LDA، ومع 30 تجربة تدريب بتطلع مبالغ فيها، فاعتبرها درجة مش احتمال مضبوط.`,
+ demoBanner:`<b>اللي بيتصنف:</b> تخيل الحركة فقط: القبضة الشمال (T1) مقابل اليمين (T2). مفيش حاجة تانية.<br><b>البيانات:</b> EEG حقيقي من PhysioNet، المشارك S${S}، التشغيل ${D.replay_run}؛ كل رقم جاي من التسجيل ده.<br><b>النموذج:</b> متدرّب لكل مشارك على تشغيلات S${S} (${D.train_runs.join(" و")})؛ والتشغيل المعروض ماتدربش عليه. <b>ده مش قراءة أفكار</b> ومش نقل من مخ لمخ.`,
+ stats:s=>`للأمانة: دقة النموذج على المشارك ده ${(s.test_acc_python*100).toFixed(1)}% على ${s.test_trials} تجربة معروضة. S${S} اتختار لأنه أعلى تحقق متقاطع على تشغيلات التدريب (${(s.cv_train*100).toFixed(0)}%)، مش من النظر للتشغيل ${D.replay_run}. بنفس الطريقة متوسط التشغيل ${D.replay_run} على الـ30 مشارك ${(s.all30_mean*100).toFixed(1)}% (انحراف ${(s.all30_sd*100).toFixed(1)}%، من ${(s.all30_min*100).toFixed(0)}% لـ${(s.all30_max*100).toFixed(0)}%) بـ${s.test_trials} تجربة اختبار بس لكل واحد؛ والنتايج مش ثابتة من شخص لشخص. نسبة الثقة دالة لوجستية على درجة LDA وبتطلع مبالغ فيها مع 30 تجربة تدريب، فاعتبرها درجة مش احتمال مضبوط.`,
  chk:(m,n,d)=>`فحص ذاتي: نسخة JavaScript بتطلع نفس خصائص وقرارات Python في ${m} من ${n} تجربة (أكبر فرق في الخصائص ${d.toExponential(1)}).`,
- d_title:"أدخل بياناتك",d_lead:"حمّل تسجيل، درّب نموذج عليه في الصفحة دي، وشوف دقة اختبار صادقة. كل حاجة بتشتغل في المتصفح بتاعك ومفيش حاجة بتتبعت لأي مكان.",
+ d_title:"أدخل بياناتك",d_lead:`حمّل تسجيل، درّب نموذج عليه في الصفحة دي، وشوف دقة اختبار صادقة. كل حاجة بتشتغل في المتصفح ومفيش حاجة بتتبعت لأي مكان.`,
  d_in:"1. إدخال البيانات",d_drop:"اسحب ملف أو أكتر هنا، أو دوس للاختيار (.edf من PhysioNet أو .csv)",d_ex:`حمّل مثال: S${S} تشغيلات 4 و8 و12 (حقيقي)`,d_dl:"نزّل CSV نموذجي",d_fs:"تردد التسجيل لملف CSV (هرتز):",
  d_fmt:"<b>شكل CSV:</b> صف لكل عينة، عمود لكل قناة، وصف عناوين اختياري بأسماء القنوات (مثلا C3,Cz,C4). عمود اختياري اسمه <code>label</code> فيه T0/T1/T2 (أو 0/1/2) في مكان بداية كل تجربة. <b>EDF:</b> ملفات تخيل الحركة من PhysioNet (التشغيلات 4 و8 و12 فيها T1/T2). البيانات بتتحول لـ160 هرتز.",
  d_train:"2. تدريب واختبار (لكل مشارك)",d_band:"فلتر الترددات",d_comp:"فلاتر CSP",d_shr:"انكماش LDA",
- d_split_old:"التقسيم: لو حمّلت ملفين أو أكتر، <b>آخر ملف</b> هو الاختبار والباقي تدريب. لو ملف واحد، أول 60% من تجاربه تدريب وآخر 40% اختبار. تجارب الاختبار مبتتستخدمش في ضبط أي حاجة.",
  d_pack:"حمّل حزمة الأمثلة (10 مشاركين حقيقيين)",d_mode:"نوع التقييم",m_within:"داخل نفس المشارك",m_cross:"بين المشاركين (استبعاد مشارك واحد)",m_calib:"معايرة (شخص جديد)",d_target:"المشارك (الاختبار / الشخص الجديد)",d_k:"تجارب المعايرة",d_w:"وزن تجارب المعايرة",d_auto:"اختار الفلتر وCSP والانكماش تلقائيا باستخدام التحقق المتقاطع على تجارب التدريب فقط",
- help_within:"داخل نفس المشارك: تدريب واختبار على نفس الشخص. لو ليه تشغيلين أو أكتر: آخر تشغيل هو الاختبار. تشغيل واحد: أول 60% تدريب وآخر 40% اختبار.",
- help_cross:"بين المشاركين: لكل مشارك بندرّب على كل المشاركين التانيين وبنختبر عليه (زي تجربة 13). محتاج 3 مشاركين على الأقل. الشخص المختبَر عمره ما بيكون في التدريب.",
- help_calib:"معايرة: تدريب مسبق على المشاركين التانيين، وبعدين بنضيف أول K تجربة من الشخص الجديد، ونختبر على باقي تجاربه. الصفحة بتقارن 3 نماذج على نفس تجارب الاختبار: ناس تانيين بس، الشخص الجديد بس (K تجربة)، والاتنين.",
+ help_within:`داخل نفس المشارك: تدريب واختبار على نفس الشخص. تشغيلين أو أكتر: آخر تشغيل هو الاختبار. تشغيل واحد: أول 60% تدريب وآخر 40% اختبار.`,
+ help_cross:`بين المشاركين: لكل مشارك بندرّب على الباقيين وبنختبر عليه (زي تجربة 13). محتاج 3 مشاركين على الأقل، والشخص المختبَر عمره ما بيكون في التدريب.`,
+ help_calib:`معايرة: تدريب مسبق على المشاركين التانيين، وبعدين نضيف أول K تجربة من الشخص الجديد ونختبر على الباقي. بنقارن 3 نماذج على نفس تجارب الاختبار: ناس تانيين بس، الشخص الجديد بس (K تجربة)، والاتنين.`,
  pk_loading:"بحمّل حزمة الأمثلة...",pk_fail:"ماقدرتش أحمّل eeg_example_pack.js. سيبه في نفس فولدر index.html.",
  r_cross_h:"نتائج بين المشاركين (كل صف: نموذج متدرب على كل المشاركين التانيين)",r_part:"المشارك",r_n:"التجارب",r_ba:"الدقة المتوازنة",r_p:"p مقابل الصدفة",
  r_mean:"متوسط الدقة المتوازنة",r_pooled:"الدقة المجمّعة (كل تجارب الاختبار)",r_abv:"مشاركين فوق / يساوي / تحت 50%",r_needcross:"وضع بين المشاركين محتاج 3 مشاركين على الأقل (غيّر عمود المشارك في قايمة الملفات).",
@@ -587,11 +626,11 @@ ar:{
  c_test:(n,k)=>`نفس ${n} تجربة اختبار للتلاتة. أول ${k} تجربة للشخص ده بتتستخدم للمعايرة بس.`,
  c_few:"الشخص ده تجاربه قليلة على الـK ده. قلّل K.",needTarget:"اختار مشارك عنده تجارب متعلّمة.",
  auto_msg:(b,c,s)=>`الاختيار التلقائي على بيانات التدريب بس: فلتر ${b}، ${c} فلاتر CSP، انكماش ${s}.`,
- r_mode:"النوع", n_msg:"رسالة بالمخ",m_title:"عرض رسالة بالمخ (خيارين، تسجيلات معاد عرضها)",m_note:"<b>ده إيه:</b> عرض لإزاي واجهة دماغ-حاسوب بخيارين تقدر تشيل رسالة قصيرة. كل بِت هو تجربة تخيل يمين أو شمال حقيقية ومسجلة والنموذج عمره ما شافها، وناتج النموذج (0 = شمال، 1 = يمين) هو البِت المستلَم. <b>مفيش حاجة بتتبعت بين ناس.</b> التسجيلات بتمثل المُرسِل. نسبة أخطاء البِت اللي بتشوفها حقيقية على التسجيلات دي، ومش دليل على نقل أفكار.",m_person:"الشخص",m_model:"النموذج",m_cross:"متدرب على الـ10 الباقيين",m_own:"متدرب على تجارب الشخص نفسه (4+8)",m_what:"الرسالة",m_rep:"التكرار لكل بِت",m_send:"ابعت الرسالة",m_stats:"قد إيه ممكن نعتمد عليه؟ (الشخص ده، النموذج ده)",m_calt:"تدريب على بيانات الشخص مقابل بيانات ناس تانية",
+ r_mode:"النوع", n_msg:"رسالة بالمخ",m_title:"عرض رسالة بالمخ (خيارين، تسجيلات معاد عرضها)",m_note:`<b>ده إيه:</b> إزاي BCI باختيارين يقدر ينقل رسالة قصيرة. كل بت تجربة حقيقية مسجّلة شمال-أو-يمين النموذج ماشافهاش، ومخرج النموذج (0 = شمال، 1 = يمين) هو البت المستلم. <b>مفيش حاجة بتتبعت بين ناس.</b> التسجيلات بديلة عن المُرسل، ونسبة خطأ البتات حقيقية على التسجيلات دي. ده مش إثبات لنقل أفكار.`,m_person:"الشخص",m_model:"النموذج",m_cross:"متدرب على الـ10 الباقيين",m_own:"متدرب على تجارب الشخص نفسه (4+8)",m_what:"الرسالة",m_rep:"التكرار لكل بِت",m_send:"ابعت الرسالة",m_stats:"قد إيه ممكن نعتمد عليه؟ (الشخص ده، النموذج ده)",m_calt:"تدريب على بيانات الشخص مقابل بيانات ناس تانية",
 m_caltxt:"لكل شخص: دقة نموذج متدرب على <b>أول 30 تجربة بتاعته</b> (واتختبر على 15 تجربة بعدهم)، ودقة نموذج متدرب على <b>الناس التانية</b> (واتختبر على كل الـ45 تجربة). تسجيلات PhysioNet حقيقية، نفس الطريقة CSP + LDA، من غير ضبط.",
 mc_head:["الشخص","متدرب على نفسه (ن=15)","متدرب على الباقيين (ن=45)"],mc_mean:"متوسط الـ11 شخص",
-mc_note:(oa,ca,o29)=>`التدريب على بيانات الشخص نفسه طلع متوسطه ${oa}% والتدريب على الناس التانية ${ca}%: مع 30 تجربة تدريب بس، التدريب على نفسك <b>ماكانش</b> أحسن في المتوسط. S29 شخص واحد (${o29}%)، واتختار كأحسن واحد من 30 بتجارب التدريب بس. بيوضح شكل الحالة الكويسة مش المتوقع عموماً. الصدفة 50%.`,
-l_not:"اللي المشروع ده مابيثبتوش",notl:["نقل أفكار أو قراءة أفكار: ماتحققش. ده هدف طويل المدى للمجال كله مش نتيجة المشروع.","تجربة 16 (CAT مقابل DOG، تخيل صوت الحيوان) ماطلعش منها نتيجة فوق الصدفة بالبيانات العامة اللي معانا (51% على 98 تجربة).","كل التسجيلات من متطوعين أصحاء في معمل ومعالجة أوفلاين. ماجربناش جهاز EEG لايف.","خيارين بس (تخيل قبضة يمين أو شمال)، 3 قنوات، ودقة حوالي 60% بين الناس. عرض الرسالة محتاج تكرار عشان يتستخدم وبطيء.","أرقام شخص واحد (زي S29، 93%) مش بتوصف باقي الناس."],
+mc_note:(oa,ca,o29)=>`التدريب على بيانات الشخص نفسه متوسطه ${oa}% وعلى الناس التانية ${ca}%: مع 30 تجربة تدريب بس، التدريب على نفسك <b>ماكانش</b> أحسن في المتوسط. S29 شخص واحد (${o29}%) اتختار كأحسن واحد من 30 بتجارب التدريب بس؛ بيوضح حالة كويسة مش المتوقع. الصدفة 50%.`,
+l_not:"اللي المشروع ده مابيثبتوش",notl:[`نقل الأفكار أو قراءتها: مش محقق؛ هدف بعيد المدى للمجال كله، مش نتيجة للمشروع ده.`,`تجربة 16 (قطة ضد كلب، تخيل أصوات حيوانات) مطلعتش بنتيجة فوق الصدفة مع البيانات العامة اللي كانت معانا (51% على 98 تجربة).`,`كل التسجيلات من متطوعين أصحاء في معمل، ومعالجة أوفلاين. مفيش جهاز EEG حي اتجرب.`,`اختيارين بس (تخيل القبضة الشمال أو اليمين)، 3 قنوات، وحوالي 60% بين الناس. عرض الرسالة محتاج تكرار وبطيء.`,`أرقام من شخص واحد (زي S29، 93%) مابتوصفش الناس التانية.`],
 m_ph:["نعم","لا","النجدة","تمام"],m_wordopt:"كلمة: HI (5 بِت للحرف)",m_phopt:p=>"عبارة: "+p,
 m_sent:"اتبعت (البِتات المقصودة)",m_rx:"اتستلم",m_bit:"بِت",m_trials:"مخرجات النموذج للتجارب المستخدمة",m_vote:"التصويت",m_ok:"صح",m_bad:"غلط",m_ber:(e,n)=>`أخطاء البِت: ${e} من ${n}`,
 m_pool:(a,n)=>`الدقة الحقيقية للنموذج ده على ${n} تجربة للشخص ده: <b>${a}%</b> (الصدفة 50%).`,
@@ -599,33 +638,33 @@ m_res:(r,a)=>`<b>إعادة سحب من تجارب حقيقية</b> (2000 رسا
 m_sim:(r,a)=>`<b>محاكاة</b> (معادلة، بتفترض التجارب مستقلة ودقتها متساوية): تصويت الأغلبية على ${r} يدي ${a}% للبِت. ده حساب مش قياس.`,
 n_more:"أدلة إضافية",x_title:"أدلة إضافية: بيانات وطرق تانية",x_lead:"تجارب إضافية على بيانات عامة، مع مستوى الصدفة وأرقام كل مجموعة لوحدها. النتايج السلبية والصغيرة بتتعرض زي ما هي.",x_body:"<div class=\"card\"><h2>تجربة 18: هل مواءمة إشارات الناس بتفيد؟ (PhysioNet، 30 شخص)</h2><p>Euclidean Alignment (EA) بتظبط إشارات كل شخص عشان متوسط التغاير يتساوى، من غير استخدام التسميات. اترك شخص برا، نفس CSP + LDA، من غير ضبط.</p><table><tr><th>الطريقة</th><th>الدقة المتوازنة (متوسط \u00b1 انحراف على 30 شخص)</th><th>أشخاص فوق 50%</th></tr><tr><td>من غير مواءمة</td><td>59.7% \u00b1 11.8%</td><td>26 / 30</td></tr><tr><td>مع EA</td><td>60.8% \u00b1 12.8%</td><td>24 / 30</td></tr></table><p><b>النتيجة:</b> EA زادت 1.1 نقطة، أحسن مع 20 شخص وأسوأ مع 10، Wilcoxon p = 0.056. ده <b>مش</b> مكسب واضح. وإضافة 15 تجربة من الشخص الجديد نفسه (معايرة بسيطة) طلعت 60.5% من غير EA و60.2% مع EA، يعني مفيش مكسب برضه.</p></div><div class=\"card\"><h2>تجربة 19: مجموعتين بيانات عامة تانيين لتخيل الحركة (يمين مقابل شمال)</h2><p>من MOABB. استخدمنا القنوات C3 وCz وC4 بس، ونفس النطاق 13-30 هرتز والنافذة 0.5-3.5 ثانية وCSP + LDA. أرقام كل مجموعة لوحدها من غير متوسط مشترك.</p><table><tr><th>المجموعة (عدد الأشخاص)</th><th>على ناس تانية (من غير مواءمة)</th><th>على ناس تانية (EA)</th><th>نفس الشخص، جلسات بعدين</th></tr><tr><td>BNCI2014_004 (9)</td><td>66.1% \u00b1 8.8% (9/9 فوق 50%)</td><td>67.5% \u00b1 9.4% (9/9)</td><td>69.6% \u00b1 10.6%</td></tr><tr><td>BNCI2014_001 (9)</td><td>57.4% \u00b1 7.2% (7/9)</td><td>64.0% \u00b1 8.3% (8/9، أحسن مع 8 وأسوأ مع 0)</td><td>65.1% \u00b1 10.0%</td></tr><tr><td>PhysioNet (30)</td><td>59.7% \u00b1 11.8% (26/30)</td><td>60.8% \u00b1 12.8% (24/30)</td><td>ماتعملتش (45 تجربة بس لكل واحد)</td></tr></table><p><b>النتيجة:</b> الدقة بتعتمد كتير على المجموعة (57% لـ66% على ناس تانية، و65% لـ70% لنفس الشخص في أيام بعدين). EA فادت بوضوح في مجموعة واحدة (BNCI2014_001، +6.6 نقطة)، وشوية في التانية (+1.3)، ومش بشكل مؤكد في PhysioNet. الأرقام متواضعة في كل حتة. اختبار نفس الشخص في جلسات بعدين كان أعلى بشوية بس من الاختبار على ناس تانية.</p></div><div class=\"card\"><h2>تجربة 20: هل التدريب على ناس أكتر بيفيد؟ (PhysioNet)</h2><table><tr><th>عدد الناس في التدريب</th><th>من غير مواءمة</th><th>مع EA</th></tr><tr><td>1</td><td>52.5%</td><td>55.7%</td></tr><tr><td>3</td><td>55.6%</td><td>58.1%</td></tr><tr><td>5</td><td>56.9%</td><td>59.0%</td></tr><tr><td>10</td><td>58.6%</td><td>59.0%</td></tr><tr><td>20</td><td>59.5%</td><td>60.4%</td></tr><tr><td>29</td><td>59.7%</td><td>60.8%</td></tr></table><p><b>النتيجة:</b> أيوه، بس بيثبت عند حوالي 60%. من 10 لـ29 شخص زادت نقطة تقريباً. ناس أكتر من نفس النوع من البيانات لوحدها مش هتوصل لرقم عالي. كل حجم بيستخدم 5 مجموعات عشوائية من الناس (seed ثابت).</p></div><div class=\"card\"><h2>تجربة 21: P300 (اكتشاف العنصر اللي الشخص بيركز عليه)</h2><p>MOABB BNCI2014_009، 10 أشخاص، 16 قناة، كل وميضة = فترة (وميضة من كل 6 هي الهدف). LDA، من غير ضبط. AUC = 0.5 والدقة المتوازنة 50% هما الصدفة.</p><table><tr><th>الاختبار</th><th>AUC (متوسط \u00b1 انحراف)</th><th>الدقة المتوازنة</th></tr><tr><td>نفس الشخص، آخر جلسة (تدريب على جلستين)</td><td>0.928 \u00b1 0.046</td><td>81.7% \u00b1 6.4%</td></tr><tr><td>ناس تانية (اترك شخص برا)</td><td>0.867 \u00b1 0.053</td><td>69.1% \u00b1 8.7%</td></tr></table><p><b>النتيجة:</b> استجابة P300 أسهل بكتير في الاكتشاف من تخيل يمين/شمال. ده كاشف وميضة واحدة. الـspeller الحقيقي بيجمع وميضات كتير ويختار حرف، وده الموقع مابيشغلوش ومابيدّعيه.</p></div><div class=\"card\"><h2>تجربة 22: SSVEP (الشخص بيبص على أنهي ضوء بيومض؟)</h2><p>MOABB Kalunga2016، 12 شخص، 8 قنوات، نوافذ 2 ثانية، أضواء 13 و17 و21 هرتز. الطريقة: CCA بمراجع جيب وجيب تمام. مش محتاجة بيانات تدريب، فمفيش حاجة تتضبط على الاختبار. الصدفة = 33.3% (من غير فترات الراحة).</p><table><tr><th>النتيجة</th><th>القيمة</th></tr><tr><td>متوسط الدقة \u00b1 الانحراف على 12 شخص</td><td>74.8% \u00b1 17.5%</td></tr><tr><td>المدى</td><td>41.7% لـ95.8%</td></tr><tr><td>أشخاص فوق الصدفة</td><td>12 / 12</td></tr><tr><td>تجارب صح</td><td>546 / 720</td></tr></table><p><b>النتيجة:</b> فك شفرة الضوء اللي بتبص عليه أسهل بكتير من تخيل حركة. لكن لسه بيختلف كتير بين الناس. الاختيار من 3 أضواء بيتعمل بالعين، مش فكرة بتتقري.</p></div><div class=\"notice warn\">كل الأرقام من تسجيلات عامة حقيقية، أوفلاين، بإعدادات ثابتة ومن غير ضبط على الاختبار. المصادر: PhysioNet EEG Motor Movement/Imagery؛ ومجموعات MOABB (Jayaram and Barachant, 2018): BNCI2014_001 وBNCI2014_004 وBNCI2014_009 وKalunga2016. ولا حاجة منها بتقرا أفكار. أعداد التجارب المجمّعة مش مستقلة، فاعتمد على التباين بين الأشخاص.</div>",
 n_db:"التسجيلات",db_title:"قاعدة بيانات التسجيلات",db_lead:"احفظ التسجيلات والنتايج في المتصفح، غيّر أسماءها، امسحها، قارنها، أعد عرضها، وصدّرها أو استوردها كملفات.",
- db_note:"<b>البيانات بتتخزن فين:</b> في IndexedDB بمتصفحك على الجهاز ده بس. مفيش سيرفر ومفيش حاجة بتتبعت. مسح بيانات المتصفح بيمسحها، فاعمل نسخة JSON احتياطية. <b>تخزين التسجيل وإعادة عرضه تعامل عادي مع بيانات رقمية.</b> ده مش بيرسل حاجة لشخص تاني، وماحدش يقدر يستقبل أو يفهم إشارة من تسجيل مخزن.",
+ db_note:`<b>البيانات فين:</b> في IndexedDB في المتصفح على الجهاز ده بس. مفيش سيرفر ومفيش حاجة بتتبعت. مسح بيانات المتصفح بيمسحها، فاعمل نسخة JSON. <b>تخزين التسجيل وإعادة عرضه تعامل عادي مع بيانات:</b> مابيبعتش حاجة لشخص تاني، وماحدش يقدر يستقبل أو يفهم إشارة من تسجيل مخزن.`,
  db_rec:"التسجيلات المحفوظة",db_exp:"تصدير الكل (JSON)",db_imp:"استيراد JSON",db_logcsv:"تصدير سجل التجارب (CSV)",db_clear:"امسح كل حاجة",db_confirm:"تمسح كل التسجيلات والنتايج المحفوظة من المتصفح ده؟",
  db_name:"الاسم",db_src:"المصدر",db_dur:"المدة",db_date:"اتحفظ",db_replay:"إعادة عرض",db_use:"استخدم للتدريب",db_del:"مسح",db_empty:"مفيش تسجيلات محفوظة لسه. في صفحة بياناتك حمّل بيانات ودوس حفظ في القاعدة.",
  db_nores:"مفيش نتايج محفوظة لسه.",db_stor:"المساحة المستخدمة في المتصفح",db_recs:"تسجيل",db_ress:"نتيجة",db_results:"نتايج التدريب المحفوظة",
- db_compare:"قارن التسجيلات المختارة",db_pick2:"اختار تسجيلين على الأقل.",db_chan:"القناة:",db_cmpnote:"متوسط قدرة النطاقات على التسجيل كله (log10 µV²، لحد 40 نافذة 3 ثواني). الناس والجلسات بتختلف كتير، فقارن الأنماط مش رقم واحد.",
+ db_compare:"قارن التسجيلات المختارة",db_pick2:"اختار تسجيلين على الأقل.",db_chan:"القناة:",db_cmpnote:`متوسط قدرة النطاقات على التسجيل كله (log10 µV²، لحد 40 نافذة 3 ثواني). الناس والجلسات بتختلف كتير، فقارن الأنماط مش الأرقام المفردة.`,
  db_save_runs:"احفظ البيانات المحمّلة في القاعدة",db_save_dev:"احفظ تسجيل الجهاز",db_save_res:"احفظ النتيجة دي",
  db_saved:k=>"اتحفظ "+k+" تسجيل في قاعدة بيانات المتصفح.",db_savedres:"اتحفظت النتيجة.",db_nodev:"مفيش تسجيل جهاز للحفظ لسه.",db_imported:k=>"اتستورد "+k+" تسجيل.",d_replay2:"إعادة العرض",
- l_vis:"رؤية (لسه مابُنيتش ومش مدّعينها)",l_vistxt:"<p>الفكرة: نسجّل إشارة ونخزنها كبيانات رقمية ونبعتها وشخص تاني يستقبلها ويفهمها. النص الأول هندسة عادية وشغال في الموقع (تسجيل، تخزين، إعادة عرض، تصدير). <b>النص التاني مش موجود علميا النهاردة:</b> مفيش طريقة تخلّي مخ شخص تاني يفهم إشارة EEG مخزنة أو مبعوتة. NeuroBridge مش بيدّعي ده. هو هنا كسؤال بحثي طويل المدى، يتدرس بحذر وبموافقة أخلاقيات لو اتدرس أصلا.</p>", d_btn:"درّب النموذج",d_res:"3. النتيجة",d_log:"سجل التجارب",d_logwarn:"انتبه: لو جرّبت إعدادات كتير واخترت الأعلى دقة اختبار، الرقم ده متفائل لأنه اتضبط على الاختبار. اعرض المدى مش أحسن صف.",
- d_dev:"جهاز EEG مباشر (تجريبي)",d_devtxt:"بيستقبل أرقام من جهاز عبر <b>USB serial</b> (Chrome أو Edge، ويحتاج HTTPS أو localhost). الجهاز لازم يطبع سطر لكل عينة: أرقام مفصولة بفواصل، رقم لكل قناة. <b>ما اتجرّبش على هاردوير حقيقي.</b> الأجهزة أحادية القناة بتدي إشارة وقدرة نطاقات لحظية، مش تصنيف تخيل حركة.",
+ l_vis:"رؤية (لسه مابُنيتش ومش مدّعينها)",l_vistxt:`<p>الفكرة: نسجّل إشارة، نخزنها كبيانات رقمية، نبعتها، وشخص تاني يستقبلها ويفهمها. النص الأول هندسة عادية وشغال هنا (تسجيل، تخزين، إعادة عرض، تصدير). <b>النص التاني مش موجود في العلم دلوقتي:</b> مفيش طريقة بتخلي مخ شخص تاني يفهم إشارة EEG مخزنة أو مبعوتة. NeuroBridge مابيدّعيش ده؛ بيفضل سؤال بحثي طويل المدى، يتدرس بحرص وبموافقة أخلاقية، لو اتدريس أصلاً.</p>`, d_btn:"درّب النموذج",d_res:"3. النتيجة",d_log:"سجل التجارب",d_logwarn:"انتبه: لو جرّبت إعدادات كتير واخترت الأعلى دقة اختبار، الرقم ده متفائل لأنه اتضبط على الاختبار. اعرض المدى مش أحسن صف.",
+ d_dev:"جهاز EEG مباشر (تجريبي)",d_devtxt:`بيبث أرقام من جهاز عبر <b>USB serial</b> (Chrome أو Edge، ومحتاج HTTPS أو localhost). الجهاز بيطبع سطر لكل عينة: أرقام مفصولة بفاصلة، رقم لكل قناة. <b>ماتجربش على هاردوير حقيقي.</b> الأجهزة أحادية القناة بتدي إشارة حية وقدرة نطاقات، مش تصنيف تخيل حركة.`,
  d_devfs:"تردد الجهاز (هرتز)",d_devbaud:"Baud rate",d_devbtn:"وصّل الجهاز",d_replay:"4. إعادة العرض بنموذجك",
  loaded:"اتحمّل",ch:"قنوات",trials:"تجارب متعلّمة",nodata:"حمّل بيانات الأول.",needTrials:"محتاج 8 تجارب T1/T2 على الأقل من الفئتين، وقناتين على الأقل مختارين.",
  useCh:"القنوات المستخدمة (لتخيل الحركة اختار C3, Cz, C4):",
  r_train:"تجارب التدريب",r_test:"تجارب الاختبار",r_cv:"تحقق متقاطع على تجارب التدريب",r_acc:"دقة الاختبار",r_base:"خط الأساس (دايما أكتر فئة في التدريب)",r_conf:"مصفوفة الالتباس (الصفوف = الصح، الأعمدة = التوقع)",
- r_ctx:`للسياق: على مثال S${S} المدمج بالإعدادات الافتراضية دقة الاختبار ${(D.stats.test_acc_python*100).toFixed(1)}% على التشغيل ${D.replay_run}، لكن نفس الطريقة متوسطها ${(D.stats.all30_mean*100).toFixed(1)}% على 30 مشارك. مجموعات الاختبار الصغيرة مليانة تذبذب.`,
+ r_ctx:`للسياق: على مثال S${S} المدمج بالإعدادات الافتراضية دقة الاختبار ${(D.stats.test_acc_python*100).toFixed(1)}% على التشغيل ${D.replay_run}، لكن نفس الطريقة متوسطها ${(D.stats.all30_mean*100).toFixed(1)}% على 30 مشارك. مجموعات الاختبار الصغيرة متذبذبة: مع 15 تجربة، التجربة الواحدة = 6.7 نقطة.`,
  r_noise:n=>`مع ${n} تجارب اختبار بس، تجربة واحدة بتغيّر الدقة ${(100/n).toFixed(1)} نقطة. اعتبره تقدير تقريبي.`,
  dev_unsup:"Web Serial مش متاح في المتصفح ده. استخدم Chrome أو Edge على كمبيوتر.",dev_conn:"متوصل وبيستقبل",dev_err:"خطأ في الجهاز: ",
- e_title:"التجارب والنتائج",e_lead:"الأرقام المذكورة في وثيقة المشروع. التجارب 2-7 عيون مفتوحة مقابل مغلقة، و13-15 تخيل حركة على 30 مشارك (PhysioNet). دي طلعت من نوتبوكات Python الخاصة بالمشروع، مش من الصفحة دي.",
+ e_title:"التجارب والنتائج",e_lead:`أرقام من مستند المشروع. التجارب 2-7: عيون مفتوحة مقابل مغلقة؛ 13-15: تخيل حركة على 30 مشارك (PhysioNet). جاية من نوتبوكس Python بتاعة المشروع، مش من الصفحة دي.`,
  e2:"تجارب 2-3: قدرة ألفا، عيون مفتوحة مقابل مغلقة",e47:"تجارب 4-7: عيون مفتوحة مقابل مغلقة، دقة Random Forest",e13:"تخيل الحركة (تجارب 13-15)",e14:"تجربة 14: الإحصاء",e15:"تجربة 15: مصفوفة الالتباس",
  e_note:"العيون المفتوحة مقابل المغلقة إشارة سهلة وقوية (إيقاع ألفا). تخيل الحركة من 3 قنوات أصعب بكتير: حوالي 60% على 30 مشارك، مع فروق كبيرة بين الناس. مفيش حاجة هنا فك لأفكار دلالية.",
- e16:"تجربة 16: CAT مقابل DOG (تخيل صوت الحيوان)",e16txt:"<p><b>البيانات:</b> OpenNeuro ds004517 (7 مشاركين، 64 قناة، 2048 هرتز)، عامة. كل تجربة بتعرض صورة (دايماً نفس صورة القطة أو نفس صورة الكلب) وبعدها 5 ثواني تتخيل فيها صوت الحيوان. <b>الربط اتحقق منه:</b> كل ملفات الأحداث السبعة فيها 14 تجربة قطة/كلب (7 و7)، وكل صورة بيجي بعدها حدث التخيل بتاعها بعد 2.1 لـ 2.6 ثانية، فكل تجربة اتربطت بتسميتها بالـ sample في ملف الـEEG الخام.</p><p><b>الطريقة (متحددة قبل ما أشوف النتايج، من غير ضبط):</b> مرجع الأذن، 256 هرتز، نافذة من 0.5 لـ 5 ثواني بعد إشارة التخيل، لوغاريتم قدرة النطاقات (ثيتا، ألفا، بيتا، جاما المنخفضة) على 64 قناة، وLDA. عبر المشاركين = اترك مشارك واحد برا. قيم p من اختبار ثنائي واختبار تبديل التسميات.</p><p><b>النتيجة: مفيش دليل فوق الصدفة.</b> عبر المشاركين 50 من 98 تجربة صح (دقة متوازنة 51.0% &plusmn; 15.1%)، p ثنائي = 0.46 وp تبديل = 0.48. جوه المشارك (7 طيات، 14 تجربة بس لكل واحد): 42.9%، يعني زي الصدفة أو أقل. نافذة تحكم قبل ظهور الصورة (التسمية ماينفعش تتعرف) طلعت 58.2% (p = 0.14)، وده بيبيّن الصدفة لوحدها ممكن تطلع كام مع 98 تجربة.</p><p><b>المعنى:</b> بالبيانات الصغيرة دي وبميزات قدرة النطاقات البسيطة، مش بنقدر نفرّق بين تخيل صوت القطة وصوت الكلب. دي نتيجة سلبية، مش خطأ في الكود، ومش معناها إن الإشارة مفيهاش معلومات. استُخدمت 98 تجربة بس ومن غير ضبط.</p>",
-e17:"تجربة 17: صاحي مقابل نايم ومراحل النوم",e17txt:"<p><b>البيانات:</b> PhysioNet Sleep-EDF Expanded (sleep-cassette)، الليلة الأولى لأول 10 أشخاص (SC4001 لـ SC4091، بقاعدة ثابتة مش بالنتيجة)، قناتين EEG (Fpz-Cz وPz-Oz)، 100 هرتز، فترات 30 ثانية متصنفة بخبراء. الصحيان اتقص لـ 30 دقيقة قبل وبعد النوم، إجمالي 9,913 فترة.</p><p><b>الطريقة:</b> لوغاريتم قدرة النطاقات (دلتا، ثيتا، ألفا، سيجما، بيتا) على القناتين، وLDA، واترك شخص واحد برا، يعني كل شخص بيتختبر بنموذج ماشافوش. من غير ضبط.</p><table><tr><th></th><th>الدقة المتوازنة (متوسط &plusmn; الانحراف على 10 أشخاص)</th><th>المدى</th><th>الصدفة</th><th>Wilcoxon p</th></tr><tr><td>صاحي مقابل نايم</td><td>94.7% &plusmn; 1.9%</td><td>90.6-96.7%</td><td>50%</td><td>0.001</td></tr><tr><td>5 مراحل (W, N1, N2, N3, REM)</td><td>76.6% &plusmn; 5.0%</td><td>68.7-83.2%</td><td>20%</td><td>0.001</td></tr></table><p>لو خمّنت أكتر فئة شيوعاً هتجيب 81.8% دقة في صاحي/نايم و43.7% في 5 مراحل، عشان كده استخدمنا الدقة المتوازنة. الاسترجاع لكل مرحلة عبر الأشخاص: W 74%، N1 59%، N2 72%، N3 86%، REM 81%.</p><p><b>تحفظات:</b> بالغين أصحاء، ليلة واحدة لكل واحد، التصنيف بخبراء على نفس التسجيلات، 10 أشخاص بس، والصحيان اتقص. ده بيفرّق النوم عن الصحيان في تسجيل معمل، ومش بيقرا أفكار. المصدر: Kemp et al., Sleep-EDF Expanded، PhysioNet (ترخيص Open Data Commons Attribution).</p>",
+ e16:"تجربة 16: CAT مقابل DOG (تخيل صوت الحيوان)",e16txt:`<p><b>البيانات:</b> OpenNeuro ds004517 (7 مشاركين، BioSemi 64 قناة، 2048 هرتز)، عامة. كل تجربة بتعرض صورة (قطة واحدة أو كلب واحد)، وبعدين 5 ثواني تخيل صوت الحيوان. <b>الربط اتأكد:</b> كل الـ7 ملفات أحداث فيها 14 تجربة قطة/كلب (7 قطة، 7 كلب)، وكل حدث صورة بيتبعه حدث التخيل بتاعه بعد 2.1-2.6 ثانية، فكل تجربة اتطابقت مع ليبلها بمؤشر العينة.</p><p><b>الطريقة (اتحددت قبل النظر للنتايج، بدون ضبط):</b> مرجع الأذن، 256 هرتز، نافذة 0.5-5 ثانية بعد إشارة التخيل، لوغاريتم قدرة النطاقات (ثيتا، ألفا، بيتا، جاما منخفضة) على 64 قناة، LDA مع انكماش. بين المشاركين = نسيب مشارك برة؛ وقيم p من اختبار ثنائي الحدين واختبار تبديل الليبلات.</p><p><b>النتيجة: مفيش دليل فوق الصدفة.</b> بين المشاركين 50/98 تجربة صح (دقة متوازنة 51.0% &plusmn; 15.1%)، p ثنائي = 0.46، p تبديل = 0.48. داخل المشارك (7-fold CV، 14 تجربة لكل واحد): 42.9% في المتوسط، عند الصدفة أو أقل. نافذة تحكم قبل ظهور الصورة (الليبل مستحيل يتعرف) طلعت 58.2% (p = 0.14)، وده بيوضح قد إيه الصدفة لوحدها بتتذبذب مع 98 تجربة.</p><p><b>معنى ده:</b> بالبيانات العامة الصغيرة دي، خصائص قدرة النطاقات البسيطة مابتفرقش بين تخيل صوت قطة وتخيل صوت كلب. دي نتيجة سلبية، مش فشل في الكود، ومابتثبتش إن الإشارات مافيهاش معلومات.</p>`,
+e17:"تجربة 17: صاحي مقابل نايم ومراحل النوم",e17txt:`<p><b>البيانات:</b> PhysioNet Sleep-EDF Expanded (sleep-cassette)، الليلة الأولى لأول 10 أشخاص (SC4001 لـSC4091، اتختاروا بقاعدة ثابتة مش بالنتيجة)، قناتين EEG (Fpz-Cz، Pz-Oz)، 100 هرتز، حقب 30 ثانية بليبلات من مقيّمين بشريين. الصحوة اتقصّت لـ30 دقيقة قبل وبعد النوم؛ 9,913 حقبة.</p><p><b>الطريقة:</b> لوغاريتم قدرة النطاقات (دلتا، ثيتا، ألفا، سيجما، بيتا) على القناتين، LDA مع انكماش، نسيب شخص برة، فكل شخص بيتختبر بنموذج ماشافهوش. بدون ضبط.</p><table><tr><th></th><th>Balanced accuracy (mean &plusmn; SD over 10 people)</th><th>Range</th><th>Chance</th><th>Wilcoxon p</th></tr><tr><td>Awake vs asleep</td><td>94.7% &plusmn; 1.9%</td><td>90.6-96.7%</td><td>50%</td><td>0.001</td></tr><tr><td>5 stages (W, N1, N2, N3, REM)</td><td>76.6% &plusmn; 5.0%</td><td>68.7-83.2%</td><td>20%</td><td>0.001</td></tr></table><p>لو خمّنا الفئة الأكثر دايماً هيبقى 81.8% لصاحي/نايم و43.7% لـ5 مراحل، فبنستخدم الدقة المتوازنة. الاستدعاء لكل مرحلة: W 74%، N1 59%، N2 72%، N3 86%، REM 81%.</p><p><b>تحفظات:</b> بالغين أصحاء، ليلة واحدة لكل واحد، وليبلات من خبراء على نفس التسجيلات؛ 10 أشخاص بس؛ والصحوة اتقصّت. ده بيفرق النوم من الصحوة في تسجيل معمل، ومش بيقرا أفكار. المصدر: Kemp et al., Sleep-EDF Expanded, PhysioNet (Open Data Commons Attribution License).</p>`,
  w_title:"إزاي خط المعالجة بيشتغل",w_play:"جرّب الفلتر على جزء حقيقي",w_playtxt:"إشارة C3 حقيقية من التسجيل المدمج (10 ثواني). الرمادي: خام. الملوّن: بعد الفلتر المختار.",
  how:[["1. التسجيل","EEG بيقيس تغيرات صغيرة جدا في الجهد على فروة الراس. هنا: 3 قنوات (C3 وCz وC4) فوق القشرة الحركية، 160 هرتز، من بيانات عامة."],["2. فلتر الترددات","بنسيب النطاق اللي بيتغير وقت تخيل الحركة (mu من 8 لـ13 وbeta من 13 لـ30) ونشيل الانجراف البطيء والضوضاء. في الصفحة الفلتر بيشتغل عينة عينة زي ما هيشتغل على بث لحظي."],["3. القص (Epochs)","بنقص نافذة من 0.5 لـ3.5 ثانية بعد كل إشارة (481 عينة). كل نافذة تجربة."],["4. الخصائص","قدرة النطاقات لكل قناة (DFT) وCSP: فلاتر مكانية بتخلي التباين مختلف أكتر حاجة بين تخيل اليسار واليمين. بناخد لوغاريتم التباين."],["5. المصنف","LDA بيرسم خط مستقيم واحد بين الفئتين. الدرجة الموجبة = T2 والسالبة = T1."],["6. تقييم صادق","بنختبر على تجارب النموذج ماشافهاش، ونعرض الدقة جنب خط أساس، ونعرض التفاوت بين الناس."]],
  l_title:"الحدود وخطة المستقبل",l_lim:"حدود علمية",l_road:"بحث مستقبلي (لسه مابُنيش)",l_hw:"الهاردوير (مقترح، مش مشترى)",
  lim:["بنصنف فئتين بس: تخيل القبضة اليسرى مقابل اليمنى.","الدقة حوالي 60% على 30 مشارك، ومن 27% لـ100% لكل شخص على تشغيل واحد.","بيانات قليلة لكل شخص (حوالي 45 تجربة) فالنتايج متذبذبة.","النموذج مرتبط بجهاز وإعداد واحد. الانتقال لجهاز EEG تاني معناه إعادة تدريب.","الارتباطات (زي انحياز التوقع مقابل الدقة) مش بتثبت أسباب.","مفيش حاجة هنا بتفك كلمات أو أفكار أو ذكريات."],
  road:["تحسين تسجيل الإشارة واستخدام هاردوير EEG حقيقي.","تصنيف أنماط عصبية أكثر اعتمادية.","دراسة مهام ذهنية أكتر (تجربة 16 مجرد خطوة أولى).","التعميم بين المشاركين.","محاكاة الترميز وفك الترميز الرقمي.","بحث آمن وعلمي صحيح للطرف المستقبل. نظام مخ لمخ سؤال طويل المدى مش حاجة اتبنت."],
- l_hwtxt:"<p>المقترح: هيدست استهلاكي زي NeuroSky MindWave Mobile 2 (قناة واحدة، السعر لازم يتأكد، حوالي 4,250 جنيه كان مذكور) مع كمبيوتر لمعالجة Python. ESP32 وشاشة OLED إضافات اختيارية لعرض النتايج. الـESP32 مش بيسجّل EEG لوحده.</p><p>الهيدست أحادي القناة ما يقدرش يعيد تجارب تخيل الحركة ذات الـ3 قنوات. <b>السلامة:</b> ماتوصّلش دوائر DIY بجسم شخص وهو متوصل بأجهزة بكهرباء الحيطة.</p>",
+ l_hwtxt:`<p>المقترح: هيدست استهلاكي زي NeuroSky MindWave Mobile 2 (قناة واحدة، السعر لازم يتأكد، حوالي 4,250 جنيه كان مذكور) مع كمبيوتر لمعالجة Python. ESP32 وشاشة OLED إضافات اختيارية لعرض النتايج؛ والـESP32 مش بيسجّل EEG لوحده.</p><p>الهيدست أحادي القناة ما يقدرش يعيد تجارب تخيل الحركة ذات الـ3 قنوات. <b>السلامة:</b> ماتوصّلش دوائر DIY بجسم شخص وهو متوصل بأجهزة بكهرباء الحيطة.</p>`,
  foot:"NeuroBridge مشروع بحثي لطالب (WE School for Applied Technology). البيانات: PhysioNet EEG Motor Movement/Imagery Dataset (عامة). الرسومات التزيينية في الموقع مش بيانات."
 }};
 let lang = (location.hash.includes("lang=ar") || (navigator.language||"").startsWith("ar")) ? "ar" : "en";
@@ -885,7 +924,7 @@ function fillI18n(){
   document.querySelectorAll("[data-i]").forEach(el=>{const v=t[el.dataset.i];if(typeof v==="string"){if("html" in el.dataset||/<[a-z]/.test(v))el.innerHTML=v;else el.textContent=v;}});
   $("lang").textContent=lang==="ar"?"English":"العربية";
 }
-const PAGES=["home","demo","data","msg","more","db","exp","how","ecog","lamp","limits"];let curPage="home";
+const PAGES=["home","demo","data","msg","more","db","exp","how","ecog","lamp","hand","limits"];let curPage="home";
 function route(){
   const h=(location.hash.replace(/^#\/?/,"").split("?")[0])||"home";curPage=PAGES.includes(h)?h:"home";
   PAGES.forEach(p=>{$("p-"+p).classList.toggle("on",p===curPage);});
@@ -1204,7 +1243,7 @@ function renderHome2(){
   $$("hFaq").innerHTML=q.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join("");
 }
 function applyLang(){
-  fillI18n();document.querySelectorAll("#p-ecog [data-en],#p-lamp [data-en]").forEach(e=>{if(e.hasAttribute("data-html"))e.innerHTML=e.getAttribute("data-"+lang);else e.textContent=e.getAttribute("data-"+lang)});renderHome2();renderStatic();setTimeout(animHome,30);renderMsg();
+  fillI18n();document.querySelectorAll("#p-ecog [data-en],#p-lamp [data-en],#p-hand [data-en]").forEach(e=>{if(e.hasAttribute("data-html"))e.innerHTML=e.getAttribute("data-"+lang);else e.textContent=e.getAttribute("data-"+lang)});renderHome2();renderStatic();setTimeout(animHome,30);renderMsg();
   $("demoBanner").innerHTML=L().demoBanner;$("demoStats").textContent=L().stats(D.stats);$("selfcheck").textContent=L().chk(...window.NB_CHK);
   demoP.q("play").textContent=L().playb;userP.q("play").textContent=L().playb;
   fillI18n.call(null);
@@ -1314,6 +1353,186 @@ $("dbCompare").onclick=()=>{
 startDemo();applyLang();route();requestAnimationFrame(loop);
 window.NB_DEBUG={demo:demoP,user:userP,get log(){return LOG;},get model(){return lastModel;},runsFromEmbedded,parseEDF,parseCSV,fitCSP,fitLDA,cspFeatures};
 </script>
+
+<script>
+/* ============================================================ HAND CONTROL (tilt chair) */
+(function(){
+"use strict";
+function $(x){return document.getElementById(x)}
+function en(){return (typeof lang!=="undefined"?lang:"en")==="en"}
+function clamp(v,a,b){return v<a?a:(v>b?b:v)}
+function wrap(a){while(a>180)a-=360;while(a<-180)a+=360;return a}
+function median(a){var b=a.slice().sort(function(x,y){return x-y}),n=b.length;return n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2}
+
+var DEAD=12,FULL=38,SPEED=80,TURN=Math.PI/2,W=760,H=420,WALL=14,R=23;
+var START={x:140,y:340,a:0};
+var OBS=[{x:330,y:150,w:110,h:70}],DOOR={y0:140,y1:262};
+
+var S={started:false,halt:false,base:null,bufB:[],bufG:[],beta:null,gamma:null,db:0,dg:0,seen:0,lastEvent:0,
+  chair:{x:START.x,y:START.y,a:START.a},trail:[],blocked:false,reached:false,cmd:"stop",handler:null};
+
+var NM={straight:["Forward","قدام"],left:["Turn left","شمال"],right:["Turn right","يمين"],stop:["Stop","وقوف"]};
+function nm(k){return NM[k][en()?0:1]}
+
+/* palette: the site's own variables, so the page follows any theme change */
+var CS=getComputedStyle(document.documentElement);
+function cv2(n,f){var x=(CS.getPropertyValue(n)||"").trim();return x||f}
+var C={panel:"#0a1424",grid:"rgba(76,201,240,.06)",obs:"#1b2a47",mute:cv2("--mute","#8fa2c2"),ok:cv2("--ok","#4ade80"),bad:cv2("--bad","#f87171"),warn:cv2("--warn","#fb923c"),acc:cv2("--acc","#4cc9f0")};
+
+/* ---------- chair sim (shared mapping: tilt -> command -> motion) ---------- */
+var cv=$("hdFloor"),cx=cv.getContext("2d");
+function blocked(x,y){
+  if(x<WALL+R||x>W-WALL-R||y<WALL+R||y>H-WALL-R)return true;
+  for(var i=0;i<OBS.length;i++){var o=OBS[i];
+    if(x>o.x-R&&x<o.x+o.w+R&&y>o.y-R&&y<o.y+o.h+R)return true;}
+  return false;
+}
+function step(dt){
+  var c=S.chair;S.blocked=false;
+  if(S.cmd==="straight"){
+    var nx=c.x+Math.cos(c.a)*SPEED*dt,ny=c.y+Math.sin(c.a)*SPEED*dt;
+    if(blocked(nx,ny)){S.blocked=true}
+    else{c.x=nx;c.y=ny;S.trail.push([nx,ny]);if(S.trail.length>240)S.trail.shift()}
+  }else if(S.cmd==="left"){c.a-=TURN*dt}
+  else if(S.cmd==="right"){c.a+=TURN*dt}
+  S.reached=c.x>W-WALL-52&&c.y>DOOR.y0+12&&c.y<DOOR.y1-12;
+}
+function roundRect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function draw(){
+  var g=cx;
+  g.clearRect(0,0,W,H);
+  g.fillStyle=C.panel;g.fillRect(0,0,W,H);
+  g.strokeStyle=C.grid;g.lineWidth=1;
+  for(var x=0;x<W;x+=38){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}
+  for(var y=0;y<H;y+=38){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+  g.fillStyle=C.obs;
+  OBS.forEach(function(o){roundRect(g,o.x,o.y,o.w,o.h,8);g.fill()});
+  g.strokeStyle=C.ok;g.globalAlpha=.75;g.lineWidth=3;g.setLineDash([9,7]);
+  g.beginPath();g.moveTo(W-WALL,DOOR.y0);g.lineTo(W-WALL,DOOR.y1);g.stroke();
+  g.setLineDash([]);g.globalAlpha=1;
+  g.fillStyle=C.ok;g.globalAlpha=.12;g.fillRect(W-WALL-8,DOOR.y0,10,DOOR.y1-DOOR.y0);g.globalAlpha=1;
+  g.strokeStyle=C.acc;g.globalAlpha=.45;g.lineWidth=2;g.beginPath();
+  S.trail.forEach(function(p,i){if(i)g.lineTo(p[0],p[1]);else g.moveTo(p[0],p[1])});
+  g.stroke();g.globalAlpha=1;
+  var c=S.chair;
+  g.save();g.translate(c.x,c.y);g.rotate(c.a);
+  var col=S.blocked?C.bad:(S.cmd==="stop"?C.mute:C.ok);
+  g.fillStyle=col;g.beginPath();g.arc(0,0,15,0,Math.PI*2);g.fill();
+  g.fillStyle=C.panel;roundRect(g,-9,-8,20,16,5);g.fill();
+  g.fillStyle=col;roundRect(g,-18,-13,5,26,3);g.fill();
+  g.strokeStyle=col;g.lineWidth=3;
+  g.beginPath();g.moveTo(20,0);g.lineTo(30,0);g.stroke();
+  g.beginPath();g.moveTo(25,-6);g.lineTo(32,0);g.lineTo(25,6);g.stroke();
+  g.restore();
+}
+
+/* ---------- tilt map ---------- */
+var tv=$("hdTilt"),tg=tv.getContext("2d");
+function drawTilt(){
+  var w=tv.width,h=tv.height,cxx=w/2,cyy=h/2,sc=(Math.min(w,h)/2-20)/FULL,dz=DEAD*sc;
+  tg.clearRect(0,0,w,h);
+  tg.fillStyle=C.panel;tg.fillRect(0,0,w,h);
+  tg.fillStyle=C.grid;tg.fillRect(cxx-dz,cyy-dz,dz*2,dz*2);
+  tg.strokeStyle=C.grid;tg.lineWidth=1;tg.strokeRect(cxx-dz,cyy-dz,dz*2,dz*2);
+  tg.fillStyle=C.mute;tg.font="600 11px system-ui,sans-serif";tg.textAlign="center";
+  tg.fillText(en()?"STOP":"وقوف",cxx,cyy+4);
+  tg.fillStyle=S.cmd==="straight"?C.ok:C.mute;tg.font="800 12px system-ui,sans-serif";
+  tg.fillText(en()?"FORWARD":"قدام",cxx,18);
+  tg.fillStyle=C.mute;tg.font="600 11px system-ui,sans-serif";
+  tg.fillText(en()?"STOP":"وقوف",cxx,h-8);
+  tg.fillStyle=S.cmd==="left"?C.warn:C.mute;tg.textAlign="left";tg.fillText(en()?"LEFT":"شمال",8,cyy+4);
+  tg.fillStyle=S.cmd==="right"?C.warn:C.mute;tg.textAlign="right";tg.fillText(en()?"RIGHT":"يمين",w-8,cyy+4);
+  tg.textAlign="center";
+  if(S.base&&S.beta!=null){
+    var px=cxx+clamp(S.dg,-FULL,FULL)*sc,py=cyy+clamp(S.db,-FULL,FULL)*sc;
+    tg.strokeStyle=C.acc;tg.globalAlpha=.35;tg.lineWidth=1;
+    tg.beginPath();tg.moveTo(cxx,cyy);tg.lineTo(px,py);tg.stroke();tg.globalAlpha=1;
+    tg.beginPath();tg.arc(px,py,9,0,Math.PI*2);
+    tg.fillStyle=S.cmd==="stop"?C.acc:(S.cmd==="straight"?C.ok:C.warn);tg.fill();
+    tg.strokeStyle=C.panel;tg.lineWidth=2;tg.stroke();
+  }
+}
+
+/* ---------- readout ---------- */
+function paint(){
+  var live=!!(S.base&&S.beta!=null);
+  var col=S.cmd==="stop"?C.mute:(S.cmd==="straight"?C.ok:C.warn);
+  $("hdTiltV").textContent=live?("fwd "+(-S.db).toFixed(0)+"° / side "+S.dg.toFixed(0)+"°"):"–";
+  $("hdCmd").textContent=live?nm(S.cmd):"–";
+  $("hdCmd").style.color=col;
+  $("hdSens").textContent=!S.started?(en()?"waiting":"مستني"):(S.lastEvent?(en()?"live":"حي"):(en()?"no events":"مفيش إشارة"));
+  var t,s;
+  if(!S.started){t=en()?"Not started":"مابدأش";s=C.warn}
+  else if(S.halt){t=en()?"Hand stop":"إيقاف";s=C.bad}
+  else if(S.blocked){t=en()?"Blocked":"اتسد";s=C.bad}
+  else if(S.reached){t=en()?"At the door":"عند الباب";s=C.ok}
+  else if(S.cmd==="straight"){t=nm("straight");s=C.ok}
+  else if(S.cmd==="left"){t=en()?"Turning left":"بيلف شمال";s=C.warn}
+  else if(S.cmd==="right"){t=en()?"Turning right":"بيلف يمين";s=C.warn}
+  else{t=nm("stop");s=C.mute}
+  var el=$("hdState");if(el.textContent!==t)el.textContent=t;el.style.color=s;
+}
+
+/* ---------- loop (only while this page is showing) ---------- */
+var last=0;
+function frame(){
+  if(!$("p-hand").classList.contains("on"))return;
+  var now=performance.now();
+  var dt=last?Math.min(0.06,(now-last)/1000):0.016;last=now;
+  if(S.started&&S.base&&S.lastEvent&&now-S.lastEvent>2500)S.cmd="stop";
+  step(dt);draw();drawTilt();paint();
+}
+setInterval(frame,33);
+
+/* ---------- live sensor input ---------- */
+function command(db,dg){
+  if(Math.abs(dg)>DEAD&&Math.abs(dg)>=Math.abs(db))return dg<0?"left":"right";
+  if(db<-DEAD)return "straight";
+  return "stop";
+}
+function onTilt(b,g){
+  S.seen++;S.lastEvent=performance.now();
+  S.beta=b;S.gamma=g;
+  if(!S.base){
+    S.bufB.push(b);S.bufG.push(g);
+    if(S.bufB.length>=8){S.base={b:median(S.bufB),g:median(S.bufG)};S.bufB=[];S.bufG=[]}
+    return;
+  }
+  S.db=wrap(b-S.base.b);S.dg=wrap(g-S.base.g);
+  if(S.halt&&Math.abs(S.db)<=DEAD&&Math.abs(S.dg)<=DEAD)S.halt=false;
+  S.cmd=S.halt?"stop":command(S.db,S.dg);
+}
+function err(m){var e=$("hdErr");e.textContent=m;e.style.display="block"}
+function begin(){
+  S.started=true;S.base=null;S.bufB=[];S.bufG=[];S.halt=false;S.seen=0;S.lastEvent=0;S.cmd="stop";
+  if(S.handler)window.removeEventListener("deviceorientation",S.handler,true);
+  S.handler=function(e){if(e.beta==null&&e.gamma==null)return;onTilt(e.beta,e.gamma)};
+  window.addEventListener("deviceorientation",S.handler,true);
+  $("hdGate").style.display="none";$("hdErr").style.display="none";
+  paint();
+  setTimeout(function(){if(!S.seen)err(en()?"No motion events. No sensor, or the page is not on https.":"مفيش إشارة من الحساس. الجهاز مافيهوش حساس حركة أو الصفحة مش على https.")},1800);
+}
+$("hdStart").onclick=function(){
+  var p=(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function")?DeviceOrientationEvent.requestPermission():Promise.resolve("granted");
+  Promise.resolve(p).then(function(r){
+    if(r==="granted"||r===true){begin()}
+    else err(en()?"Motion access refused.":"صلاحية الحساس مرفوضة.");
+  }).catch(function(){err(en()?"No motion permission.":"مفيش صلاحية لحساس الحركة.")});
+};
+
+/* ---------- hand stop ---------- */
+function handStop(){
+  S.cmd="stop";S.halt=true;
+  var b=$("hdStop");b.classList.add("on");setTimeout(function(){b.classList.remove("on")},380);
+  paint();
+}
+$("hdStop").addEventListener("pointerdown",function(e){e.preventDefault();handStop()});
+$("hdStop").addEventListener("click",function(e){e.preventDefault();handStop()});
+
+draw();drawTilt();paint();
+})();
+</script>
+
 <script>
 (function(){function f(){var a=document.querySelector("nav a.on");if(a&&a.scrollIntoView)a.scrollIntoView({inline:"center",block:"nearest"});}
 window.addEventListener("hashchange",function(){setTimeout(f,50)});window.addEventListener("load",function(){setTimeout(f,300)});})();

@@ -1448,7 +1448,7 @@ $("mSend").onclick=sendMsg;["mPerson","mModel","mWhat","mRep"].forEach(i=>$(i).o
 
 function animHome(){
   const ar=lang==="ar",g=id=>document.getElementById(id);
-  const st=[[17,"",ar?"تجربة":"experiments"],[160," Hz",ar?"معدل أخذ العينات":"sampling rate"],[3,"",ar?"قنوات EEG (C3, Cz, C4)":"EEG channels (C3, Cz, C4)"],[10,"",ar?"أشخاص في تجربة النوم":"people in the sleep study"]];
+  const st=[[17,"",ar?"تجربة":"experiments"],[160," Hz",ar?"معدل أخذ العينات":"sampling rate"],[3,"",ar?"قنوات EEG (C3, Cz, C4)":"EEG channels (C3, Cz, C4)"],[10,"",ar?"أشخاص في التجربة":"people in the experiment"]];
   g("hStats").innerHTML=st.map((x,i)=>`<div class="stat rv"><b data-n="${x[0]}" data-s="${x[1]}">0${x[1]}</b><span>${x[2]}</span></div>`).join("");
   const els=document.querySelectorAll("#p-home .tile,#p-home .faq details,#p-home .stat,#p-home .card");
   els.forEach((e,i)=>{e.classList.add("rv");e.style.transitionDelay=(Math.min(i%8,7)*60)+"ms";});

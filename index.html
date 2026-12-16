@@ -343,9 +343,53 @@ a:hover{color:var(--t2)}
 @media(max-width:520px){
   .page{padding:18px 14px 56px}
   .card{padding:14px 14px !important;border-radius:16px !important}
-  .page h1{font-size:23px}
+  .page h1{font-size:23px;line-height:1.22 !important}
   .morecard li a{font-size:14px}
   .hintline{font-size:13.5px;padding:11px 13px}
+
+  /* home: lift the first card into the first screen without shrinking the copy */
+  #p-home{padding-top:10px !important}
+  .hero{padding:24px 20px 20px !important}
+  .hero h1{margin:0 0 9px !important;line-height:1.16 !important}
+  .hero p{margin:0 0 14px !important;line-height:1.45 !important}
+  .hero .controls{margin-top:0 !important;gap:10px !important}
+  #hChips:empty{display:none !important}
+  #hStats{margin-top:12px !important;gap:9px !important}
+  #hStats > *{padding:11px 10px !important}
+  #hStats b,#hStats strong{font-size:21px !important;line-height:1.15 !important}
+  #hStats .mute,#hStats span{font-size:11.5px !important;line-height:1.25 !important}
+  .h2x{margin:15px 0 9px !important;font-size:17px !important}
+  #hExplore{gap:10px !important}
+
+  /* tap targets: nothing tappable under 44px */
+  .controls button,.controls a,.controls select,.controls label{min-height:44px !important}
+  .controls button,.controls a{display:inline-flex !important;align-items:center !important;justify-content:center !important}
+  .controls label{display:inline-flex !important;align-items:center !important;gap:8px !important}
+  nav button,nav a{min-height:44px !important;min-width:44px !important}
+  .morecard li a{min-height:44px;display:flex !important;align-items:center !important}
+  details.fold>summary{min-height:44px;padding-top:11px !important;padding-bottom:11px !important}
+  .tile em{min-height:44px;display:inline-flex !important;align-items:center !important}
+
+  /* hero: keep the two CTAs on one row, tighten the block */
+  .hero{padding:20px 18px 18px !important}
+  .hero h1{margin:0 0 8px !important;line-height:1.12 !important}
+  .hero p{margin:0 0 12px !important;line-height:1.42 !important}
+  .hero .controls{display:flex !important;flex-wrap:nowrap !important}
+  .hero .controls button{flex:1 1 0 !important;min-width:0 !important;padding-left:10px !important;padding-right:10px !important;font-size:14.5px !important;line-height:1.2 !important;white-space:normal !important;text-align:center}
+  #hStats > *{padding:9px 9px !important}
+  #hStats b,#hStats strong{font-size:19.5px !important}
+  .h2x{margin:12px 0 8px !important}
+
+  /* wide tables scroll inside their card instead of pushing the page sideways */
+  .card{overflow-x:auto !important;-webkit-overflow-scrolling:touch}
+  table{table-layout:auto !important;max-width:none !important}
+  th,td{padding:6px 9px !important;font-size:12.5px;overflow-wrap:normal !important;word-break:normal !important}
+
+  /* even vertical rhythm between blocks */
+  #p-data .card,#p-lamp .card,#p-more .card{margin-top:12px !important}
+  #p-data .controls,#p-lamp .controls{margin-top:10px !important}
+  .fmtfold{margin-top:10px !important}
+  .fmtfold>div{padding:0 16px 12px !important;font-size:12.5px;line-height:1.55}
 }
 
 </style>
@@ -2013,13 +2057,24 @@ window.addEventListener("hashchange",function(){set(false)});})();
     });
     var nx=document.querySelector("#lampNext a"); if(nx) nx.textContent=t.nextLamp;
   }
+  function fmtFold(){
+    var f=document.querySelector('#p-data [data-i="d_fmt"]');
+    if(!f) return;
+    if(f.parentElement && f.parentElement.classList.contains("fmtwrap")) return;
+    var d=document.createElement("details"); d.className="fold fmtfold";
+    var sm=document.createElement("summary");
+    sm.innerHTML='<span style="display:block">شكل الملف: CSV و EDF</span><span style="display:block;opacity:.85">File format: CSV and EDF</span>';
+    var w=document.createElement("div"); w.className="fmtwrap";
+    f.parentNode.insertBefore(d,f); d.appendChild(sm); w.appendChild(f); d.appendChild(w);
+    f.style.marginTop="0";
+  }
   function wire(){
-    restructure(); lampFold(); lampNext(); defaultRun(); qlRefresh(); renumber(); relabel(); emptyState(); homeCards();
+    restructure(); lampFold(); lampNext(); defaultRun(); qlRefresh(); renumber(); relabel(); emptyState(); homeCards(); fmtFold();
     try{ var ex=document.getElementById("hExplore"); if(ex && !ex.dataset.obs){ ex.dataset.obs="1"; new MutationObserver(function(){ homeCards(); }).observe(ex,{childList:true}); } }catch(e){}
     try{
       if(!document.documentElement.dataset.langobs){
         document.documentElement.dataset.langobs="1";
-        new MutationObserver(function(){ setTimeout(function(){ relabel(); qlRefresh(); renumber(); emptyState(); homeCards(); },80); })
+        new MutationObserver(function(){ setTimeout(function(){ relabel(); qlRefresh(); renumber(); emptyState(); homeCards(); fmtFold(); },80); })
           .observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
       }
     }catch(e){}

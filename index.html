@@ -212,8 +212,126 @@ nav a{border-radius:999px!important}
 #p-hand .hint{font-size:12.5px;color:var(--mute);margin:8px 0 0;text-align:center}
 
 </style>
+<style>
+/* ================= white / airy skin + moving waves (design patch) ================= */
+html{background:#fff}
+body{background:transparent !important;color:#111524;
+  font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.95}
+.page,footer,.wrap{position:relative;z-index:1}
+#bgfx .wave{fill:none;stroke-linecap:round}
+#bgfx .w1{stroke:#2f4ff0;stroke-width:1.4;opacity:.26;animation:flow1 26s linear infinite}
+#bgfx .w2{stroke:#7c3aed;stroke-width:1.2;opacity:.20;animation:flow2 34s linear infinite}
+#bgfx .w3{stroke:#f0a020;stroke-width:1.1;opacity:.16;animation:flow1 40s linear infinite reverse}
+#bgfx .w4{stroke:#0e9f9f;stroke-width:1;opacity:.14;animation:flow4 52s linear infinite reverse}
+#bgfx .wash{opacity:.5;animation:drift 30s ease-in-out infinite alternate}
+@keyframes flow1{from{transform:translateX(0)}to{transform:translateX(-800px)}}
+@keyframes flow2{from{transform:translateX(0)}to{transform:translateX(840px)}}
+@keyframes flow4{from{transform:translateX(0)}to{transform:translateX(-840px)}}
+@keyframes drift{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(3%,3%,0) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){#bgfx .w1,#bgfx .w2,#bgfx .w3,#bgfx .w4,#bgfx .wash{animation:none}}
+
+/* palette: white base, indigo / violet accents */
+body.day{--bg:#ffffff;--card:#ffffff;--line:#e7e7f1;--txt:#111524;--mute:#6a7285;
+  --acc:#2f4ff0;--ok:#128a5a;--bad:#c8443a;--t1:#b45309;--t2:#7c3aed;--warn:#a15c00}
+body.day{background:transparent}
+
+/* nav */
+html{scroll-padding-top:78px}
+nav{background:#ffffff !important;backdrop-filter:blur(12px);border-bottom:1px solid #ececf5;box-shadow:0 1px 0 rgba(17,21,36,.04)}
+nav a{border-radius:999px;font-weight:500}
+nav a:hover{background:#f4f5fb;border-color:#ececf5}
+nav a.on{background:#eef1ff !important;border-color:#dfe4ff !important;color:#2f4ff0 !important}
+nav .logo{background:linear-gradient(90deg,#2f4ff0,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* page frame */
+.page{max-width:1080px;margin:0 auto;padding:28px 22px 72px;scroll-margin-top:78px}
+.page h1,.page h2.sec{scroll-margin-top:86px}
+.page>h1,.page h1{letter-spacing:-.5px;line-height:1.2}
+.page h2{letter-spacing:-.2px}
+.page>p.mute{max-width:70ch}
+
+/* cards */
+.card{background:#fff !important;border:1px solid #e7e7f1 !important;border-radius:20px !important;
+  box-shadow:0 1px 2px rgba(17,21,36,.04),0 18px 40px -32px rgba(17,21,36,.35) !important;
+  padding:18px 20px !important}
+.flowcol{display:flex;flex-direction:column;gap:14px}
+.flowcol>*{margin:0 !important}
+.flowcol .card canvas,.card canvas{background:#fff;border-radius:12px}
+
+/* buttons */
+button{border-radius:999px !important}
+button.primary{background:linear-gradient(135deg,#2f4ff0,#7c3aed) !important;border:0 !important;color:#fff !important;
+  font-weight:700;box-shadow:0 12px 24px -14px rgba(47,79,240,.9)}
+button:not(.primary){background:#fff;border:1px solid #e2e2ee;color:#252b3d}
+button:not(.primary):hover{background:#f7f8ff;border-color:#cfd4f5}
+
+/* inputs */
+input,select,textarea{border-radius:12px !important;border:1px solid #e2e2ee !important;background:#fff !important;color:#111524 !important}
+.dropzone,#drop{border:1.5px dashed #c7cdf7 !important;border-radius:16px !important;background:#fafbff !important}
+
+/* notices */
+.notice{border-radius:14px !important;border:1px solid #e2e6f7 !important;background:#f8f9ff !important;color:#1a2138}
+.notice.warn{border-color:#f2d9a6 !important;background:#fffaf0 !important}
+.benchbox{border:1.5px dashed #c7cdf7;border-radius:14px;padding:12px 14px;background:#fbfbff}
+
+.hintline{display:flex;gap:10px;align-items:center;font-weight:600;font-size:14.5px;
+  border:1px solid #dfe4ff !important;background:#f4f6ff !important;color:#2b3350;border-radius:14px;padding:13px 16px}
+.hintline:before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#2f4ff0,#7c3aed);flex:0 0 auto}
+
+/* home: three cards */
+#hExplore{grid-template-columns:repeat(3,minmax(0,1fr)) !important;align-items:stretch}
+@media(max-width:980px){#hExplore{grid-template-columns:1fr !important}}
+.morecard{cursor:default;background:#fff !important;border:1px solid #e7e7f1 !important;color:#111524 !important;
+  border-radius:20px;padding:18px;display:block}
+.morecard .ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:800;color:#fff;background:linear-gradient(135deg,#2f4ff0,#7c3aed);margin-bottom:12px}
+.morecard b{display:block;font-size:17px;letter-spacing:-.2px;text-align:start}
+.morecard p{margin:6px 0 10px;color:#6a7285;font-size:13.5px;line-height:1.5;text-align:start}
+.morecard:hover{transform:none !important;box-shadow:none !important}
+.morecard ul{list-style:none;margin:10px 0 0;padding:0}
+.morecard li{border-top:1px solid #eef0f8}
+.morecard li:first-child{border-top:0}
+.morecard li a{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:7px 2px;text-decoration:none;color:inherit;font-weight:600;font-size:14.5px}
+.morecard li a:hover{color:#2f4ff0}
+.morecard li a .arw{color:#8b93a7;font-weight:600;font-size:14px}
+
+/* disclosures */
+details.fold{border:1px solid #e7e7f1;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(17,21,36,.03)}
+details.fold>summary{cursor:pointer;font-weight:700;padding:14px 18px;list-style:none;border-radius:16px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:before{content:"▸";color:#7c3aed;margin-inline-end:9px}
+details.fold[open]>summary:before{content:"▾"}
+details.fold>.card{border:0 !important;box-shadow:none !important;padding-top:0 !important}
+
+/* rows, tables */
+.row{border-bottom:1px dashed #eef0f8;padding:7px 0}
+.row:last-child{border-bottom:0}
+table{border-collapse:collapse}
+th,td{padding:7px 10px;border-bottom:1px solid #f0f0f7}
+th{color:#4b5468;font-weight:600}
+a{color:#2f4ff0}
+a:hover{color:#7c3aed}
+
+</style>
 </head>
 <body>
+<svg id="bgfx" preserveAspectRatio="none" viewBox="0 0 1440 900" aria-hidden="true">
+  <defs>
+    <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dfe6ff"/><stop offset="55%" stop-color="#efe4ff"/><stop offset="100%" stop-color="#dff5f3"/>
+    </linearGradient>
+  </defs>
+  <g class="wash">
+    <ellipse cx="240" cy="180" rx="520" ry="330" fill="url(#gw)" opacity=".55"/>
+    <ellipse cx="1240" cy="720" rx="560" ry="340" fill="url(#gw)" opacity=".45"/>
+  </g>
+  <g class="wave w1"><path d="M-240 300 q40 -70 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/></g>
+  <g class="wave w2"><path d="M-240 430 q60 90 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0"/></g>
+  <g class="wave w3"><path d="M-240 560 q50 -55 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0"/></g>
+  <g class="wave w4"><path d="M-240 690 q70 70 140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0"/></g>
+</svg>
 <canvas id="bg"></canvas>
 <script>try{if(localStorage.getItem("nb_theme")!=="dark")document.body.classList.add("day");}catch(e){document.body.classList.add("day");}</script>
 <nav>
@@ -228,7 +346,6 @@ nav a{border-radius:999px!important}
   <a href="#/how" data-p="how" data-i="n_how"></a>
   <a href="#/ecog" data-p="ecog" data-i="n_ecog"></a>
   <a href="#/lamp" data-p="lamp" data-i="n_lamp"></a>
-  <a href="#/hand" data-p="hand" data-i="n_hand"></a>
   <a href="#/limits" data-p="limits" data-i="n_limits"></a>
   <span class="sp"></span>
   <button id="themeBtn" type="button" aria-label="Day / night" title="Day / night">☾</button>
@@ -241,7 +358,7 @@ nav a{border-radius:999px!important}
   <div class="hero">
     <h1 data-i="h_title"></h1>
     <p data-i="h_lead"></p>
-    <div class="controls"><button class="primary" onclick="location.hash='#/demo'" data-i="cta_demo"></button><button onclick="location.hash='#/data'" data-i="cta_data"></button></div>
+    <div class="controls"><button class="primary" onclick="location.hash='#/lamp'" data-i="cta_lamp"></button><button onclick="location.hash='#/data'" data-i="cta_data"></button></div>
   </div>
   <div class="chips" id="hChips"></div>
   <div class="stats" id="hStats"></div>
@@ -275,6 +392,16 @@ nav a{border-radius:999px!important}
 <div class="page" id="p-data">
   <h1 data-i="d_title"></h1>
   <p class="mute" data-i="d_lead"></p>
+  
+  <div class="card" id="qlCard">
+    <h2 id="qlH"></h2>
+    <div class="notice" id="qlVerdict"></div>
+    <div id="qlBench" class="benchbox" style="margin-top:10px"></div>
+    <details class="fold" id="qlRecFold" style="margin-top:12px">
+      <summary id="qlRecSum"></summary>
+      <div id="qlRec" class="mute" style="font-size:13.5px;padding:2px 18px 12px"></div>
+    </details>
+  </div>
   <div class="grid2">
     <div class="col">
       <div class="card">
@@ -436,7 +563,7 @@ nav a{border-radius:999px!important}
 
 
 <!-- ================================================================ HAND CONTROL -->
-<div class="page" id="p-hand">
+<div class="page" id="p-hand" style="display:none" data-retired="approved-removal">
   <h1 class="h2x" data-en="Hand control: tilt the phone" data-ar="تحكم بالإيد: ميل الموبايل"></h1>
   <div class="notice warn" data-en="Live from this phone's accelerometer. In the product: a glove or forearm EMG." data-ar="حي من حساس الحركة في الموبايل. في المنتج: قفاز أو EMG على الساعد."></div>
   <div class="grid2">
@@ -544,7 +671,7 @@ en:{
  n_home:"Home",n_demo:"Live demo",n_data:"Your data",n_exp:"Experiments",n_how:"How it works",n_limits:"Limits & roadmap",n_ecog:"Fingers (ECoG)",n_lamp:"Lamp demo",n_hand:"Hand control",
  h_title:"NeuroBridge: From Neural Signals to Digital Knowledge",
  h_lead:`A research project on whether brain activity (EEG) can be recorded, processed and classified by machine learning. This site runs a real EEG pipeline in your browser on real recordings, and lets you bring your own data.`,
- cta_demo:"Watch the live demo",cta_data:"Try your own data",
+ cta_demo:"Watch the live demo",cta_lamp:"See the lamp demo",cta_data:"Try your own data",
  h_not:`<b>What NeuroBridge is not:</b> it does not read thoughts, extract memories, transfer knowledge or send anything between brains. The only thing classified here is <b>imagined left vs right fist</b> (motor imagery) from public data.`,
  h_status:"Project status",h_legend:"How to read the labels on this site",
  lg_real:`A public PhysioNet motor-imagery recording embedded in this page. Every number shown for it comes from that recording.`,
@@ -631,7 +758,7 @@ ar:{
  n_home:"الرئيسية",n_demo:"العرض المباشر",n_data:"بياناتك",n_exp:"التجارب",n_how:"إزاي بيشتغل",n_limits:"الحدود والخطة",n_ecog:"الأصابع (ECoG)",n_lamp:"عرض اللمبة",n_hand:"تحكم بالإيد",
  h_title:"NeuroBridge: من الإشارات العصبية إلى المعرفة الرقمية",
  h_lead:`مشروع بحثي بيدرس هل ممكن نسجّل نشاط المخ (EEG) ونعالجه ونصنفه بالتعلم الآلي. الموقع بيشغّل خط معالجة EEG حقيقي في المتصفح على تسجيلات حقيقية، وتقدر تدخل بياناتك.`,
- cta_demo:"شوف العرض المباشر",cta_data:"جرّب بياناتك",
+ cta_demo:"شوف العرض المباشر",cta_lamp:"اعرض اللمبة",cta_data:"جرّب بياناتك",
  h_not:`<b>NeuroBridge مش:</b> مابيقراش أفكار، ولا بيستخرج ذكريات، ولا بينقل معرفة، ولا بيبعت حاجة من مخ لمخ. الحاجة الوحيدة اللي بتتصنف هنا هي <b>تخيل القبضة الشمال مقابل اليمين</b> (تخيل الحركة) من بيانات عامة.`,
  h_status:"حالة المشروع",h_legend:"إزاي تقرا العلامات في الموقع",
  lg_real:`تسجيل من قاعدة PhysioNet لتخيل الحركة مدمج في الصفحة. كل رقم بيظهر له جاي من التسجيل ده.`,
@@ -1612,5 +1739,265 @@ n.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(
 document.addEventListener("click",function(e){if(!n.contains(e.target))set(false)});
 window.addEventListener("hashchange",function(){set(false)});})();
 </script>
+
+<script>
+(function(){
+  var VER = true;
+  var EN = function(){ try{ return lang==="en"; }catch(e){ return false; } };
+  try{ document.body.classList.add("day"); }catch(e){}
+  try{ PAGES.splice(PAGES.indexOf("hand"),1); }catch(e){}
+
+  var Q={
+    ar:{h:"قرار النموذج على التسجيل ده",
+        bench:"المرجع العام (أشخاص جداد)",
+        benchNote:"ده رقم النموذج على ناس ماشافهومش وقت التدريب — مش رقم التسجيل اللي فوق.",
+        recSum:function(ok,n){return "الموديل صح في "+ok+" من "+n+" تجربة على التسجيل ده ("+Math.round(ok/n*100)+"%)";},
+        why:"ليه الرقم ده مختلف عن المرجع العام؟",
+        recBody:"التسجيل ده من نفس الشخص اللي النموذج اتدرب على تسجيله، عشان كده الرقم أعلى من المرجع العام. مش دليل إن النموذج هيجيب نفس الرقم مع شخص جديد.",
+        dist:function(n,r,l){return "الموديل قسّم التسجيل لـ "+n+" نافذة: "+r+" يمين و"+l+" شمال.";},
+        noLab:"الملف مفيهوش إجابات معروفة، فمفيش دقة نحسبها — ده توزيع قرارات النموذج على نوافذ التسجيل.",
+        conf:function(p){return " · ثقة آخر نافذة: "+p+"%";},
+        empty:"لسه مفيش تسجيل. اختار مثال من فوق أو ارفع ملف.",
+        foldTrain:"3. خيارات التدريب المتقدمة (الوضع، القطب، النطاق الترددي، CSP، التنظيم)",
+        foldDev:"4. إدخال من جهاز مباشر (USB serial)",
+        foldLamp:"تفاصيل إضافية (الشخص، ملاحظة الدقة)",
+        nextLamp:"الخطوة اللي بعدها: شوف الموجة وقرار النموذج على تسجيل كامل",
+        defName:"S29 run 12 — تسجيل من PhysioNet (بيانات مسجلة)",
+        hUp:"الملف اللي رفعته",
+        unverified:"الموجة فوق من الملف اللي رفعته. مفيش دقة ولا تفسير شمال/يمين للملف ده، لأن مهمة التسجيل وترتيب إجاباته مش متأكدين — مش كل ملف EEG بنفس المهمة. المرجع العام تحت للمقارنة بس.",
+        demoTag:"توقع ديمو",
+        demoNote:"ده توقع ديمو على تسجيل معروف من نفس الشخص اللي النموذج اتدرب عليه، مش قياس دقة على بياناتك.",
+        benchNote2:"ده رقم النموذج على ناس ماشافهومش وقت التدريب — للمقارنة العامة بس.",
+        hint:"لسه مفيش بيانات من عندك. ارفع ملف EEG (CSV أو EDF) أو اختار تسجيل من الأمثلة فوق، وهتشوف الموجة وقرار النموذج على نفس الصفحة."},
+    en:{h:"The model's decision on this recording",
+        bench:"General benchmark (new people)",
+        benchNote:"This is the model's number on people it never saw in training, not this recording's number.",
+        recSum:function(ok,n){return "The model got "+ok+" of "+n+" trials right on this recording ("+Math.round(ok/n*100)+"%)";},
+        why:"Why does this number differ from the general benchmark?",
+        recBody:"This recording is from the same person the model was trained on, so the number runs higher than the general benchmark. It does not mean a new person would score the same.",
+        dist:function(n,r,l){return "The model split the recording into "+n+" windows: "+r+" right, "+l+" left.";},
+        noLab:"The file has no known answers, so there is no accuracy to compute; this is how the model split its windows.",
+        conf:function(p){return " · last window confidence: "+p+"%";},
+        empty:"No recording yet. Pick an example above or upload a file.",
+        foldTrain:"3. Advanced training options (mode, channels, band, CSP, shrinkage)",
+        foldDev:"4. Live device input (USB serial)",
+        foldLamp:"More detail (person, accuracy note)",
+        nextLamp:"Next: see the waveform and the model's decision on a full recording",
+        defName:"S29 run 12 — PhysioNet recording (replayed data)",
+        hUp:"Your uploaded file",
+        unverified:"The waveform above is your uploaded file. There is no accuracy and no left/right reading for this file, because the task it was recorded for and the order of its labels are not verified. Not every EEG file is the same task. The general benchmark below is for reference only.",
+        demoTag:"Demo prediction",
+        demoNote:"This is a demo prediction on a known recording from the same person the model trained on, not an accuracy measurement for your data.",
+        benchNote2:"This is the model's number on people it never saw in training, for general reference only.",
+        hint:"No data of yours yet. Upload an EEG file (CSV or EDF) or pick an example recording above, and the waveform and the model's result appear on this page."}
+  };
+  function T(){ return EN()? Q.en : Q.ar; }
+  function norm(x){ return String(x||"").toLowerCase(); }
+
+  /* ---------- plain-language verdict + separated benchmark ---------- */
+  function decide(run){
+    var chs=[], want=["c3","cz","c4"];
+    want.forEach(function(w){ for(var i=0;i<run.channels.length;i++){ if(norm(run.channels[i]).indexOf(w)===0 && chs.indexOf(i)<0){ chs.push(i); return; } } });
+    for(var i=0;i<run.channels.length && chs.length<3;i++) if(chs.indexOf(i)<0) chs.push(i);
+    chs=chs.slice(0,3);
+    if(!chs.length) return null;
+    var betas=chs.map(function(i){ var c=new Cascade(D.sos_beta), o=new Float64Array(run.signal[i].length); for(var k=0;k<o.length;k++) o[k]=c.step(run.signal[i][k]); return o; });
+    var lab=(run.events||[]).filter(function(e){ return e.label==="T1"||e.label==="T2"; });
+    var wins=[];
+    if(lab.length){ lab.forEach(function(e){ if(e.s+WL<=run.n) wins.push({s:e.s,label:e.label}); }); }
+    else { for(var p=0;p+WL<=run.n;p+=WL) wins.push({s:p,label:null}); }
+    var ok=0,n=0,right=0,left=0,last=0;
+    wins.forEach(function(x){
+      var win=betas.map(function(b){ return b.subarray(x.s,x.s+WL); });
+      var f=cspFeatures(win,D.csp_W), d=ldaDecision(f,D.lda_w,D.lda_b), p=1/(1+Math.exp(-d));
+      var pred = d>0?"T2":"T1"; if(pred==="T2") right++; else left++;
+      last=Math.max(p,1-p);
+      if(x.label){ n++; if(x.label===pred) ok++; }
+    });
+    return {ok:ok,n:n,right:right,left:left,wins:wins.length,conf:Math.round(last*100),labelled:!!lab.length};
+  }
+  function paintVerdict(run){
+    var t=T(), v=document.getElementById("qlVerdict"), b=document.getElementById("qlBench"),
+        fs=document.getElementById("qlRecFold"), sm=document.getElementById("qlRecSum"), rb=document.getElementById("qlRec"),
+        h=document.getElementById("qlH");
+    if(!v) return;
+    h.textContent=t.h;
+    var benchNote = t.benchNote;
+    if(VER && run && run.verified===false){
+      v.textContent=t.unverified; fs.style.display="none"; benchNote=t.benchNote2;
+      if(h) h.textContent=t.hUp;
+    } else {
+      var r=run? decide(run) : null;
+      if(!r){ v.textContent=t.empty; fs.style.display="none"; }
+      else{
+        fs.style.display="";
+        if(r.labelled && r.n){
+          v.textContent = (VER? t.demoTag+": " : "") + t.recSum(r.ok,r.n);
+          sm.textContent=t.why+" · "+t.conf(r.conf).replace(" · ","");
+          rb.textContent = (VER? t.demoNote : t.recBody);
+        }
+        else {
+          v.textContent = (VER? t.demoTag+": " : "") + t.dist(r.wins,r.right,r.left);
+          sm.textContent=t.noLab; rb.textContent=t.conf(r.conf).replace(" · ","");
+        }
+      }
+    }
+    var acc=(typeof D.full_acc==="number")?D.full_acc:0.651, ns=(typeof D.n_subjects==="number")?D.n_subjects:27, nf=(typeof D.n_full==="number")?D.n_full:1215;
+    b.innerHTML='<div style="font-weight:700;font-size:13.5px">'+t.bench+' · '+(Math.round(acc*1000)/10)+'% على '+ns+' شخص</div>'+
+                '<div class="mute" style="font-size:12.5px;margin-top:2px">'+nf+' تجربة · '+benchNote+'</div>';
+  }
+  function currentRun(){
+    try{ if(RUNS && RUNS.length){ var r=RUNS[0]; return {channels:r.channels,signal:r.signal,events:r.events,n:r.n,verified:(r.kind==="embedded")}; } }catch(e){}
+    try{ return {channels:D.channels.slice(),signal:D.signal,events:(D.events||[]).map(function(e){return {s:e.s,label:e.label};}),n:D.signal[0].length,verified:true}; }catch(e){ return null; }
+  }
+  window.qlRefresh=function(){ paintVerdict(currentRun()); try{ emptyState(); }catch(e){} };
+
+  /* ---------- data page: order + disclosures ---------- */
+  function fold(node, label, open, key){
+    var d=document.createElement("details"); d.className="fold";
+    if(key) d.dataset.k=key;
+    node.parentNode.insertBefore(d, node);
+    var sm=document.createElement("summary"); sm.textContent=label; d.appendChild(sm);
+    d.appendChild(node); d.open=!!open; return d;
+  }
+  function restructure(){
+    var pd=document.getElementById("p-data"); if(!pd || pd.dataset.done) return;
+    var grid=pd.querySelector(".grid2"); if(!grid) return;
+    var colL=grid.children[0], colR=grid.children[1];
+    var upCard=colL.children[0], trainCard=colL.children[1];
+    var resCard=document.getElementById("resCard"), logCard=document.getElementById("logCard");
+    var devCard=colR.children[0], ql=document.getElementById("qlCard");
+    var replayH=pd.querySelector("h2.sec"), player=document.getElementById("userPlayer");
+    var t=T();
+    var flow=document.createElement("div"); flow.className="flowcol";
+    grid.parentNode.insertBefore(flow, grid);
+    flow.appendChild(upCard);
+    var hint=document.createElement("div"); hint.id="qlHint"; hint.className="hintline";
+    flow.appendChild(hint);
+    if(replayH) flow.appendChild(replayH);
+    if(player) flow.appendChild(player);
+    if(ql) flow.appendChild(ql);
+    if(trainCard) flow.appendChild(fold(trainCard, t.foldTrain, false, "train"));
+    if(devCard) flow.appendChild(fold(devCard, t.foldDev, false, "dev"));
+    if(resCard) flow.appendChild(resCard);
+    if(logCard) flow.appendChild(logCard);
+    grid.remove();
+    pd.dataset.done="1";
+    try{ window.dispatchEvent(new Event("resize")); }catch(e){}
+  }
+  /* ---------- lamp page: fold secondary rows ---------- */
+  function lampFold(){
+    var lp=document.getElementById("p-lamp"); if(!lp || lp.dataset.done) return;
+    var card=document.getElementById("lpNote") ? document.getElementById("lpNote").closest(".card") : null;
+    if(!card) return;
+    var d=document.createElement("details"); d.className="fold"; d.dataset.k="lamp"; d.style.marginTop="12px";
+    var sm=document.createElement("summary"); sm.textContent=T().foldLamp; d.appendChild(sm);
+    var body=document.createElement("div"); body.style.padding="0 18px 12px"; d.appendChild(body);
+    var personRow=document.getElementById("lpS") ? document.getElementById("lpS").closest(".row") : null;
+    if(personRow) body.appendChild(personRow);
+    if(document.getElementById("lpNote")) body.appendChild(document.getElementById("lpNote"));
+    card.appendChild(d);
+    lp.dataset.done="1";
+  }
+  /* ---------- lamp -> data link ---------- */
+  function lampNext(){
+    var lp=document.getElementById("p-lamp"); if(!lp || lp.querySelector("#lampNext")) return;
+    var wrap=document.createElement("div"); wrap.className="controls"; wrap.id="lampNext"; wrap.style.marginTop="14px";
+    var a=document.createElement("a"); a.href="#/data"; a.style.fontWeight="700"; a.textContent=T().nextLamp;
+    wrap.appendChild(a); lp.appendChild(wrap);
+  }
+  /* ---------- default waveform in the player ---------- */
+  function defaultRun(){
+    try{ if(typeof userP==="undefined" || userP.ds) return;
+      userP.load({signal:D.signal.map(function(a){return Float64Array.from(a);}),channels:D.channels.slice(),
+        events:(D.events||[]).map(function(e){return {s:e.s,label:e.label,dur:0};}),n:D.signal[0].length,
+        name:T().defName, real:true}, null);
+    }catch(e){}
+  }
+  function renumber(){
+    var h=document.querySelector("#p-data h2.sec"); if(!h) return;
+    var t=h.textContent.replace(/^\s*\d+\.\s*/,"").trim();
+    if(!t) return;
+    if(h.textContent.trim()!=="2. "+t) h.textContent="2. "+t;
+    document.querySelectorAll("#p-data details.fold .card > h2").forEach(function(x){
+      var v=x.textContent.replace(/^\s*\d+\.\s*/,"").trim();
+      if(v && x.textContent!==v) x.textContent=v;
+    });
+  }
+  function homeCards(){
+    var ex=document.getElementById("hExplore"); if(!ex) return;
+    var ar=(document.documentElement.lang!=="en"), key=ar?"ar":"en";
+    if(ex.dataset.cards===key) return;
+    ex.dataset.cards=key;
+    var X = ar? {open:"افتح \u2190", more:"المزيد", moresub:"باقي أقسام الموقع — كلها شغالة زي ما هي",
+        demo:["العرض المباشر","شوف خط المعالجة شغال على تسجيل حقيقي خطوة بخطوة."],
+        data:["بياناتك","حمّل ملف EEG بتاعك ودرّب النموذج وشوف النتيجة."],
+        items:[["msg","رسالة بالمخ (عرض)"],["more","أدلة أكتر"],["db","التسجيلات"],["exp","التجارب"],["how","إزاي بيشتغل"],["limits","الحدود والخطة"]]}
+      : {open:"Open \u2192", more:"More", moresub:"The rest of the site, all still working",
+        demo:["Live demo","Watch the pipeline run on a real recording, step by step."],
+        data:["Your data","Load your own EEG file, train the model and see the result."],
+        items:[["msg","Brain message (demo)"],["more","More evidence"],["db","Recordings"],["exp","Experiments"],["how","How it works"],["limits","Limits & roadmap"]]};
+    var h="";
+    h+='<a class="tile" href="#/demo"><div class="ic">01</div><b>'+X.demo[0]+'</b><p>'+X.demo[1]+'</p><em>'+X.open+'</em></a>';
+    h+='<a class="tile" href="#/data"><div class="ic">02</div><b>'+X.data[0]+'</b><p>'+X.data[1]+'</p><em>'+X.open+'</em></a>';
+    h+='<div class="tile morecard"><div class="ic">03</div><b>'+X.more+'</b><p>'+X.moresub+'</p><ul>'
+      + X.items.map(function(it){ return '<li><a href="#/'+it[0]+'"><span>'+it[1]+'</span><span class="arw">'+(ar?"\u2190":"\u2192")+'</span></a></li>'; }).join("")
+      + '</ul></div>';
+    ex.innerHTML=h;
+  }
+  function emptyState(){
+    var up=document.getElementById("userPlayer"); if(!up) return;
+    var loaded=false; try{ loaded = (typeof RUNS!=="undefined" && RUNS.length>0); }catch(e){}
+    var trials=0; try{ trials = (userP && userP.trials) ? userP.trials.length : 0; }catch(e){}
+    var col=up.querySelector(".col");
+    if(col){
+      if(!loaded) col.style.display="none";
+      else{
+        col.style.display="";
+        var cards=col.querySelectorAll(":scope > .card");
+        if(cards[0]) cards[0].style.display = trials? "" : "none";
+        if(cards[1]) cards[1].style.display = trials? "" : "none";
+        if(cards[2]) cards[2].style.display = "";
+      }
+    }
+    var hint=document.getElementById("qlHint");
+    if(hint){
+      hint.style.display = loaded ? "none" : "";
+      if(!loaded) hint.textContent = T().hint;
+    }
+  }
+  function relabel(){
+    var t=T();
+    var map={train:t.foldTrain, dev:t.foldDev, lamp:t.foldLamp};
+    document.querySelectorAll("details.fold[data-k]").forEach(function(d){
+      var sm=d.querySelector("summary"), v=map[d.dataset.k];
+      if(sm && v) sm.textContent=v;
+    });
+    var nx=document.querySelector("#lampNext a"); if(nx) nx.textContent=t.nextLamp;
+  }
+  function wire(){
+    restructure(); lampFold(); lampNext(); defaultRun(); qlRefresh(); renumber(); relabel(); emptyState(); homeCards();
+    try{ var ex=document.getElementById("hExplore"); if(ex && !ex.dataset.obs){ ex.dataset.obs="1"; new MutationObserver(function(){ homeCards(); }).observe(ex,{childList:true}); } }catch(e){}
+    try{
+      if(!document.documentElement.dataset.langobs){
+        document.documentElement.dataset.langobs="1";
+        new MutationObserver(function(){ setTimeout(function(){ relabel(); qlRefresh(); renumber(); emptyState(); homeCards(); },80); })
+          .observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+      }
+    }catch(e){}
+    try{ var h=document.querySelector("#p-data h2.sec");
+      if(h && !h.dataset.obs){ h.dataset.obs="1"; new MutationObserver(function(){ renumber(); }).observe(h,{childList:true,characterData:true,subtree:true}); }
+    }catch(e){}
+    try{ if(typeof onRuns==="function"){ var o=onRuns; window.onRuns=function(){ o.apply(this,arguments); qlRefresh(); }; } }catch(e){}
+    try{ var oa=window.addFiles; if(typeof oa==="function"){ window.addFiles=async function(){ var r=await oa.apply(this,arguments); setTimeout(function(){ try{qlRefresh(); emptyState();}catch(e){} },150); return r; }; } }catch(e){}
+    // re-paint the verdict when the language flips
+    try{ var ol=window.setLang; if(typeof ol==="function"){ window.setLang=function(){ ol.apply(this,arguments); setTimeout(qlRefresh,60); }; } }catch(e){}
+  }
+  window.addEventListener("load", function(){ setTimeout(wire, 350); });
+  document.addEventListener("DOMContentLoaded", function(){ setTimeout(wire, 250); });
+  window.addEventListener("hashchange", function(){ setTimeout(function(){ wire(); lampNext(); if(location.hash.indexOf("data")>=0){ defaultRun(); qlRefresh(); emptyState(); } }, 120); });
+})();
+</script>
+
 </body>
 </html>

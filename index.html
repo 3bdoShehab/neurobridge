@@ -357,7 +357,7 @@ a:hover{color:var(--t2)}
   th,td{padding:6px 9px !important;font-size:12.5px;overflow-wrap:normal !important;word-break:normal !important}
 
   /* even vertical rhythm between blocks */
-  #p-data .card,#p-lamp .card,#p-more .card{margin-top:12px !important}
+  #p-data .card,#p-lamp .card{margin-top:12px !important}
   #p-data .controls,#p-lamp .controls{margin-top:10px !important}
   .fmtfold{margin-top:10px !important}
   .fmtfold>div{padding:0 16px 12px !important;font-size:12.5px;line-height:1.55}
@@ -423,9 +423,6 @@ h2.sec{margin:24px 0 10px}
 /* ---- balance ---- */
 .hero{max-width:880px;margin:0 auto}
 #hExplore{align-items:stretch}
-#p-limits .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-#p-limits .cards>.card:last-of-type{grid-column:1/-1}
-@media(max-width:900px){#p-limits .cards{grid-template-columns:1fr}#p-limits .cards>.card:last-of-type{grid-column:auto}}
 body.day #bub i{opacity:.8}
 
 </style>
@@ -461,12 +458,9 @@ body.day #bub i{opacity:.8}
   <a href="#/demo" data-p="demo" data-i="n_demo"></a>
   <a href="#/data" data-p="data" data-i="n_data"></a>
   <a href="#/msg" data-p="msg" data-i="n_msg"></a>
-  <a href="#/more" data-p="more" data-i="n_more"></a>
   <a href="#/db" data-p="db" data-i="n_db"></a>
   <a href="#/exp" data-p="exp" data-i="n_exp"></a>
-  <a href="#/how" data-p="how" data-i="n_how"></a>
   <a href="#/lamp" data-p="lamp" data-i="n_lamp"></a>
-  <a href="#/limits" data-p="limits" data-i="n_limits"></a>
   <span class="sp"></span>
   <button id="themeBtn" type="button" aria-label="Day / night" title="Day / night">☾</button>
   <button id="menuBtn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
@@ -574,13 +568,6 @@ body.day #bub i{opacity:.8}
   <div class="card"><p class="mute" style="margin-top:0" data-i="m_caltxt" data-html></p><table id="mCal"></table><p class="notice warn" id="mCalNote"></p></div>
 </div>
 
-<!-- ================================================================ MORE EVIDENCE -->
-<div class="page" id="p-more">
-  <h1 data-i="x_title"></h1>
-  <p class="mute" data-i="x_lead"></p>
-  <div data-i="x_body" data-html></div>
-</div>
-
 <!-- ================================================================ DATABASE -->
 <div class="page" id="p-db">
   <h1 data-i="db_title"></h1>
@@ -617,30 +604,6 @@ body.day #bub i{opacity:.8}
   <div class="card" data-i="e16txt" data-html></div>
   <h2 class="sec" data-i="e17"></h2>
   <div class="card" data-i="e17txt" data-html></div>
-</div>
-
-<!-- ================================================================ HOW -->
-<div class="page" id="p-how">
-  <h1 data-i="w_title"></h1>
-  <div class="cards" id="howCards"></div>
-  <h2 class="sec" data-i="w_play"></h2>
-  <div class="card">
-    <p class="mute" style="margin-top:0" data-i="w_playtxt"></p>
-    <div class="controls"><select id="exBand"><option value="exp">13-30 Hz</option><option value="mu">8-13 Hz</option><option value="mubeta">8-30 Hz</option><option value="none">no filter (raw)</option></select><span class="mute" id="exMsg"></span></div>
-    <canvas id="explore" style="height:230px"></canvas>
-  </div>
-</div>
-
-<!-- ================================================================ LIMITS -->
-<div class="page" id="p-limits">
-  <h1 data-i="l_title"></h1>
-  <div class="cards">
-    <div class="card"><h2 data-i="l_lim"></h2><ul id="limList"></ul></div>
-    <div class="card"><h2 data-i="l_road"></h2><ul id="roadList"></ul></div>
-    <div class="card"><h2 data-i="l_not"></h2><ul id="notList"></ul></div>
-    <div class="card" style="border-color:var(--warn)"><h2 data-i="l_vis"></h2><div data-i="l_vistxt" data-html></div></div>
-  </div>
-  <div class="notice warn" data-i="h_not" data-html></div>
 </div>
 
 <div class="page" id="p-lamp">
@@ -1148,13 +1111,13 @@ function fillI18n(){
   document.querySelectorAll("[data-i]").forEach(el=>{const v=t[el.dataset.i];if(typeof v==="string"){if("html" in el.dataset||/<[a-z]/.test(v))el.innerHTML=v;else el.textContent=v;}});
   $("lang").textContent=lang==="ar"?"English":"العربية";
 }
-const PAGES=["home","demo","data","msg","more","db","exp","how","lamp","limits"];let curPage="home";
+const PAGES=["home","demo","data","msg","db","exp","lamp"];let curPage="home";
 function route(){
   const h=(location.hash.replace(/^#\/?/,"").split("?")[0])||"home";curPage=PAGES.includes(h)?h:"home";
   PAGES.forEach(p=>{$("p-"+p).classList.toggle("on",p===curPage);});
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===curPage));
   demoP.active=curPage==="demo";userP.active=curPage==="data";dbP.active=curPage==="db";if(curPage==="db")refreshDB();if(curPage==="demo")demoP.last0=performance.now();if(curPage==="data")userP.last0=performance.now();
-  if(curPage==="how")drawExplore();window.scrollTo(0,0);
+  window.scrollTo(0,0);
 }
 
 /* ============================================================ STATIC PAGES */
@@ -1169,21 +1132,7 @@ function renderStatic(){
   $("t14").innerHTML=[["Median BA","57.56%"],["Participants above / equal / below 50%","25 / 1 / 4"],["Bootstrap 95% CI","56.52%-65.11%"],["One-sided Wilcoxon p","0.000016"],["Exact sign test p","0.000052"],["Recall T1 / T2","62.26% / 58.84%"],["T1 vs T2 recall (paired Wilcoxon) p","0.745667"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
   $("cm15").innerHTML=`<tr><th></th><th>Pred T1</th><th>Pred T2</th></tr><tr><th>Actual T1</th><td>426</td><td>257</td></tr><tr><th>Actual T2</th><td>275</td><td>392</td></tr>`;
   $("e15txt").innerHTML="Prediction bias vs participant balanced accuracy: Spearman -0.6049, p = 0.000399. Association, not causation.";
-  $("howCards").innerHTML=t.how.map(h=>`<div class="card"><h3>${h[0]}</h3><p class="mute" style="margin:0">${h[1]}</p></div>`).join("");
-  $("limList").innerHTML=t.lim.map(x=>`<li>${x}</li>`).join("");$("roadList").innerHTML=t.road.map(x=>`<li>${x}</li>`).join("");
 }
-function drawExplore(){
-  const cv=$("explore");if(!cv.offsetParent)return;const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;
-  const g=cv.getContext("2d");g.direction="ltr";g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,r.width,r.height);
-  const band=$("exBand").value,raw=D.signal[0].slice(1600,1600+1600),W=r.width,H=r.height,mid=H/2;
-  const mean=raw.reduce((s,v)=>s+v,0)/raw.length;const x0=Array.from(raw,v=>v-mean);
-  let y=x0;if(band!=="none"){const c=new Cascade(sosFor(band));y=x0.map(v=>c.step(v));}
-  const sc=H*0.42/Math.max(30,Math.max(...x0.map(Math.abs)));const X=i=>i/raw.length*W;
-  g.strokeStyle="#64748b";g.beginPath();x0.forEach((v,i)=>i?g.lineTo(X(i),mid-v*sc):g.moveTo(X(i),mid-v*sc));g.stroke();
-  g.strokeStyle="#4cc9f0";g.lineWidth=1.6;g.beginPath();y.forEach((v,i)=>i?g.lineTo(X(i),mid-v*sc):g.moveTo(X(i),mid-v*sc));g.stroke();g.lineWidth=1;
-  $("exMsg").textContent=`C3, ${raw.length/FS} s, ${band==="none"?"raw":BAND_HZ[band].join("-")+" Hz"}`;
-}
-$("exBand").onchange=drawExplore;
 
 /* ============================================================ YOUR DATA: load, train, evaluate */
 const demoP=new Player($("demoPlayer")),userP=new Player($("userPlayer"));
@@ -1399,7 +1348,7 @@ function renderCal(){
   h+=`<tr><td><b>${t.mc_mean}</b></td><td><b>${oa}%</b></td><td><b>${ca}%</b></td></tr>`;
   $("mCal").innerHTML=h;$("mCalNote").innerHTML=t.mc_note(oa,ca,(accOf(MSGD.people.S29.own)*100).toFixed(1));
 }
-function renderMsg(){fillMsgControls();renderCal();$("notList").innerHTML=L().notl.map(x=>`<li>${x}</li>`).join("");$("mOut").innerHTML="";$("mStats").innerHTML="";}
+function renderMsg(){fillMsgControls();renderCal();$("mOut").innerHTML="";$("mStats").innerHTML="";}
 $("mSend").onclick=sendMsg;["mPerson","mModel","mWhat","mRep"].forEach(i=>$(i).onchange=()=>{$("mOut").innerHTML="";$("mStats").innerHTML="";});
 
 
@@ -1423,11 +1372,8 @@ function renderHome2(){
    ["demo","01",ar?"العرض المباشر":"Live demo",ar?"شوف خط المعالجة شغال على تسجيل حقيقي خطوة بخطوة.":"Watch the pipeline run on a real recording, step by step."],
    ["data","02",ar?"بياناتك":"Your data",ar?"حمّل ملف EEG بتاعك ودرّب النموذج وشوف النتيجة.":"Load your own EEG file, train the model and see the result."],
    ["msg","03",ar?"رسالة بالمخ (عرض)":"Brain message (demo)",ar?"إزاي اختيارين (يسار/يمين) ممكن يشكّلوا رسالة قصيرة.":"How two choices (left / right) can spell a short message."],
-   ["more","04",ar?"أدلة أكتر":"More evidence",ar?"نتائج إضافية بتوضح قد إيه النتايج ثابتة.":"Extra results showing how solid the findings are."],
-   ["db","05",ar?"التسجيلات":"Recordings",ar?"قاعدة التسجيلات والنتايج المحفوظة.":"The recordings database and saved results."],
-   ["exp","06",ar?"التجارب":"Experiments",ar?"التجارب والنتايج بما فيها الضعيفة، بصراحة.":"The experiments and results, including the weak ones, honestly."],
-   ["how","07",ar?"إزاي بيشتغل":"How it works",ar?"من الإشارة الخام للتصنيف، بشرح بسيط.":"From raw signal to classification, explained simply."],
-   ["limits","08",ar?"الحدود والخطة":"Limits & roadmap",ar?"اللي مش بيعمله المشروع وخطوته الجاية.":"What the project does not do, and what comes next."]
+   ["db","04",ar?"التسجيلات":"Recordings",ar?"قاعدة التسجيلات والنتايج المحفوظة.":"The recordings database and saved results."],
+   ["exp","05",ar?"التجارب":"Experiments",ar?"التجارب والنتايج بما فيها الضعيفة، بصراحة.":"The experiments and results, including the weak ones, honestly."]
   ];
   $$("hExplore").innerHTML=tiles.map(t=>`<a class="tile" href="#/${t[0]}"><div class="ic">${t[1]}</div><b>${t[2]}</b><p>${t[3]}</p><em>${ar?"افتح \u2190":"Open \u2192"}</em></a>`).join("");
   $$("hFaqT").textContent=ar?"أسئلة شائعة":"Frequently asked questions";
@@ -1453,10 +1399,10 @@ function applyLang(){
   fillI18n.call(null);
   // player static labels live inside the players
   [demoP,userP,dbP].forEach(p=>{p.root.querySelectorAll("[data-i]").forEach(el=>{const v=L()[el.dataset.i];if(typeof v==="string")el.textContent=v;});p.refresh();});
-  drawExplore();updateModeUI();renderDB();
+  updateModeUI();renderDB();
 }
 $("lang").onclick=()=>{lang=lang==="ar"?"en":"ar";applyLang();};
-window.addEventListener("hashchange",route);window.addEventListener("resize",()=>{demoP.refresh();userP.refresh();drawExplore();});
+window.addEventListener("hashchange",route);window.addEventListener("resize",()=>{demoP.refresh();userP.refresh();});
 function loop(now){demoP.tick(now);userP.tick(now);dbP.tick(now);requestAnimationFrame(loop);}
 
 /* ============================================================ RECORDINGS DATABASE (IndexedDB, this browser only) */
@@ -1781,11 +1727,11 @@ window.addEventListener("hashchange",function(){set(false)});})();
     var X = ar? {open:"افتح \u2190", more:"المزيد", moresub:"باقي أقسام الموقع — كلها شغالة زي ما هي",
         demo:["العرض المباشر","شوف خط المعالجة شغال على تسجيل حقيقي خطوة بخطوة."],
         data:["بياناتك","حمّل ملف EEG بتاعك ودرّب النموذج وشوف النتيجة."],
-        items:[["msg","رسالة بالمخ (عرض)"],["more","أدلة أكتر"],["db","التسجيلات"],["exp","التجارب"],["how","إزاي بيشتغل"],["limits","الحدود والخطة"]]}
+        items:[["msg","رسالة بالمخ (عرض)"],["db","التسجيلات"],["exp","التجارب"]]}
       : {open:"Open \u2192", more:"More", moresub:"The rest of the site, all still working",
         demo:["Live demo","Watch the pipeline run on a real recording, step by step."],
         data:["Your data","Load your own EEG file, train the model and see the result."],
-        items:[["msg","Brain message (demo)"],["more","More evidence"],["db","Recordings"],["exp","Experiments"],["how","How it works"],["limits","Limits & roadmap"]]};
+        items:[["msg","Brain message (demo)"],["db","Recordings"],["exp","Experiments"]]};
     var h="";
     h+='<a class="tile" href="#/demo"><div class="ic">01</div><b>'+X.demo[0]+'</b><p>'+X.demo[1]+'</p><em>'+X.open+'</em></a>';
     h+='<a class="tile" href="#/data"><div class="ic">02</div><b>'+X.data[0]+'</b><p>'+X.data[1]+'</p><em>'+X.open+'</em></a>';

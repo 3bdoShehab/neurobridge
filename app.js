@@ -903,7 +903,7 @@ window.addEventListener("hashchange",function(){set(false)});})();
   var VER = true;
   var EN = function(){ try{ return lang==="en"; }catch(e){ return false; } };
   /* theme: respect the stored preference (light is the default) */
-  try{ PAGES.splice(PAGES.indexOf("hand"),1); }catch(e){}
+  try{ var hi=PAGES.indexOf("hand"); if(hi>=0) PAGES.splice(hi,1); }catch(e){}
 
   var Q={
     ar:{h:"قرار النموذج على التسجيل ده",
